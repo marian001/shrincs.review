@@ -1,0 +1,255 @@
+// AVR GCC 7.3.0 libgcc member disassembly, avr5 library: /usr/lib/gcc/avr/7.3.0/avr5/libgcc.a
+
+// ---- __ashrdi3
+lg/avr5/_ashrdi3.o:     file format elf32-avr
+
+
+Disassembly of section .text.libgcc.builtins:
+
+00000000 <__ashrdi3>:
+   0:	97 fd       	sbrc	r25, 7
+   2:	10 94       	com	r1
+
+00000004 <__lshrdi3>:
+   4:	00 2e       	mov	r0, r16
+   6:	08 30       	cpi	r16, 0x08	; 8
+   8:	00 f0       	brcs	.+0      	; 0xa <__lshrdi3+0x6>
+   a:	08 50       	subi	r16, 0x08	; 8
+   c:	23 2f       	mov	r18, r19
+   e:	34 2f       	mov	r19, r20
+  10:	45 2f       	mov	r20, r21
+  12:	56 2f       	mov	r21, r22
+  14:	67 2f       	mov	r22, r23
+  16:	78 2f       	mov	r23, r24
+  18:	89 2f       	mov	r24, r25
+  1a:	91 2d       	mov	r25, r1
+  1c:	00 c0       	rjmp	.+0      	; 0x1e <__lshrdi3+0x1a>
+  1e:	15 94       	asr	r1
+  20:	97 95       	ror	r25
+  22:	87 95       	ror	r24
+  24:	77 95       	ror	r23
+  26:	67 95       	ror	r22
+  28:	57 95       	ror	r21
+  2a:	47 95       	ror	r20
+  2c:	37 95       	ror	r19
+  2e:	27 95       	ror	r18
+  30:	0a 95       	dec	r16
+  32:	02 f4       	brpl	.+0      	; 0x34 <__lshrdi3+0x30>
+  34:	11 24       	eor	r1, r1
+  36:	00 2d       	mov	r16, r0
+  38:	08 95       	ret
+
+// ---- __lshrdi3
+lg/avr5/_lshrdi3.o:     file format elf32-avr
+
+// ---- __ashldi3
+lg/avr5/_ashldi3.o:     file format elf32-avr
+
+
+Disassembly of section .text.libgcc.builtins:
+
+00000000 <__ashldi3>:
+   0:	00 2e       	mov	r0, r16
+   2:	08 30       	cpi	r16, 0x08	; 8
+   4:	00 f0       	brcs	.+0      	; 0x6 <__ashldi3+0x6>
+   6:	98 2f       	mov	r25, r24
+   8:	87 2f       	mov	r24, r23
+   a:	76 2f       	mov	r23, r22
+   c:	65 2f       	mov	r22, r21
+   e:	54 2f       	mov	r21, r20
+  10:	43 2f       	mov	r20, r19
+  12:	32 2f       	mov	r19, r18
+  14:	22 27       	eor	r18, r18
+  16:	08 50       	subi	r16, 0x08	; 8
+  18:	00 c0       	rjmp	.+0      	; 0x1a <__ashldi3+0x1a>
+  1a:	22 0f       	add	r18, r18
+  1c:	33 1f       	adc	r19, r19
+  1e:	44 1f       	adc	r20, r20
+  20:	55 1f       	adc	r21, r21
+  22:	66 1f       	adc	r22, r22
+  24:	77 1f       	adc	r23, r23
+  26:	88 1f       	adc	r24, r24
+  28:	99 1f       	adc	r25, r25
+  2a:	0a 95       	dec	r16
+  2c:	02 f4       	brpl	.+0      	; 0x2e <__ashldi3+0x2e>
+  2e:	00 2d       	mov	r16, r0
+  30:	08 95       	ret
+
+// ---- __subdi3
+lg/avr5/_subdi3.o:     file format elf32-avr
+
+
+Disassembly of section .text.libgcc:
+
+00000000 <__subdi3>:
+   0:	2a 19       	sub	r18, r10
+   2:	3b 09       	sbc	r19, r11
+   4:	4c 09       	sbc	r20, r12
+   6:	5d 09       	sbc	r21, r13
+   8:	6e 09       	sbc	r22, r14
+   a:	7f 09       	sbc	r23, r15
+   c:	80 0b       	sbc	r24, r16
+   e:	91 0b       	sbc	r25, r17
+  10:	08 95       	ret
+
+// ---- __adddi3
+lg/avr5/_adddi3.o:     file format elf32-avr
+
+
+Disassembly of section .text.libgcc:
+
+00000000 <__adddi3>:
+   0:	2a 0d       	add	r18, r10
+   2:	3b 1d       	adc	r19, r11
+   4:	4c 1d       	adc	r20, r12
+   6:	5d 1d       	adc	r21, r13
+   8:	6e 1d       	adc	r22, r14
+   a:	7f 1d       	adc	r23, r15
+   c:	80 1f       	adc	r24, r16
+   e:	91 1f       	adc	r25, r17
+  10:	08 95       	ret
+
+// ---- __cmpdi2
+lg/avr5/_cmpdi2.o:     file format elf32-avr
+
+
+Disassembly of section .text.libgcc:
+
+00000000 <__cmpdi2>:
+   0:	2a 15       	cp	r18, r10
+   2:	3b 05       	cpc	r19, r11
+   4:	4c 05       	cpc	r20, r12
+   6:	5d 05       	cpc	r21, r13
+   8:	6e 05       	cpc	r22, r14
+   a:	7f 05       	cpc	r23, r15
+   c:	80 07       	cpc	r24, r16
+   e:	91 07       	cpc	r25, r17
+  10:	08 95       	ret
+
+// AVR GCC 7.3.0 libgcc member disassembly, avr6 library: /usr/lib/gcc/avr/7.3.0/avr6/libgcc.a
+
+// ---- __ashrdi3
+lg/avr6/_ashrdi3.o:     file format elf32-avr
+
+
+Disassembly of section .text.libgcc.builtins:
+
+00000000 <__ashrdi3>:
+   0:	97 fd       	sbrc	r25, 7
+   2:	10 94       	com	r1
+
+00000004 <__lshrdi3>:
+   4:	00 2e       	mov	r0, r16
+   6:	08 30       	cpi	r16, 0x08	; 8
+   8:	00 f0       	brcs	.+0      	; 0xa <__lshrdi3+0x6>
+   a:	08 50       	subi	r16, 0x08	; 8
+   c:	23 2f       	mov	r18, r19
+   e:	34 2f       	mov	r19, r20
+  10:	45 2f       	mov	r20, r21
+  12:	56 2f       	mov	r21, r22
+  14:	67 2f       	mov	r22, r23
+  16:	78 2f       	mov	r23, r24
+  18:	89 2f       	mov	r24, r25
+  1a:	91 2d       	mov	r25, r1
+  1c:	00 c0       	rjmp	.+0      	; 0x1e <__lshrdi3+0x1a>
+  1e:	15 94       	asr	r1
+  20:	97 95       	ror	r25
+  22:	87 95       	ror	r24
+  24:	77 95       	ror	r23
+  26:	67 95       	ror	r22
+  28:	57 95       	ror	r21
+  2a:	47 95       	ror	r20
+  2c:	37 95       	ror	r19
+  2e:	27 95       	ror	r18
+  30:	0a 95       	dec	r16
+  32:	02 f4       	brpl	.+0      	; 0x34 <__lshrdi3+0x30>
+  34:	11 24       	eor	r1, r1
+  36:	00 2d       	mov	r16, r0
+  38:	08 95       	ret
+
+// ---- __lshrdi3
+lg/avr6/_lshrdi3.o:     file format elf32-avr
+
+// ---- __ashldi3
+lg/avr6/_ashldi3.o:     file format elf32-avr
+
+
+Disassembly of section .text.libgcc.builtins:
+
+00000000 <__ashldi3>:
+   0:	00 2e       	mov	r0, r16
+   2:	08 30       	cpi	r16, 0x08	; 8
+   4:	00 f0       	brcs	.+0      	; 0x6 <__ashldi3+0x6>
+   6:	98 2f       	mov	r25, r24
+   8:	87 2f       	mov	r24, r23
+   a:	76 2f       	mov	r23, r22
+   c:	65 2f       	mov	r22, r21
+   e:	54 2f       	mov	r21, r20
+  10:	43 2f       	mov	r20, r19
+  12:	32 2f       	mov	r19, r18
+  14:	22 27       	eor	r18, r18
+  16:	08 50       	subi	r16, 0x08	; 8
+  18:	00 c0       	rjmp	.+0      	; 0x1a <__ashldi3+0x1a>
+  1a:	22 0f       	add	r18, r18
+  1c:	33 1f       	adc	r19, r19
+  1e:	44 1f       	adc	r20, r20
+  20:	55 1f       	adc	r21, r21
+  22:	66 1f       	adc	r22, r22
+  24:	77 1f       	adc	r23, r23
+  26:	88 1f       	adc	r24, r24
+  28:	99 1f       	adc	r25, r25
+  2a:	0a 95       	dec	r16
+  2c:	02 f4       	brpl	.+0      	; 0x2e <__ashldi3+0x2e>
+  2e:	00 2d       	mov	r16, r0
+  30:	08 95       	ret
+
+// ---- __subdi3
+lg/avr6/_subdi3.o:     file format elf32-avr
+
+
+Disassembly of section .text.libgcc:
+
+00000000 <__subdi3>:
+   0:	2a 19       	sub	r18, r10
+   2:	3b 09       	sbc	r19, r11
+   4:	4c 09       	sbc	r20, r12
+   6:	5d 09       	sbc	r21, r13
+   8:	6e 09       	sbc	r22, r14
+   a:	7f 09       	sbc	r23, r15
+   c:	80 0b       	sbc	r24, r16
+   e:	91 0b       	sbc	r25, r17
+  10:	08 95       	ret
+
+// ---- __adddi3
+lg/avr6/_adddi3.o:     file format elf32-avr
+
+
+Disassembly of section .text.libgcc:
+
+00000000 <__adddi3>:
+   0:	2a 0d       	add	r18, r10
+   2:	3b 1d       	adc	r19, r11
+   4:	4c 1d       	adc	r20, r12
+   6:	5d 1d       	adc	r21, r13
+   8:	6e 1d       	adc	r22, r14
+   a:	7f 1d       	adc	r23, r15
+   c:	80 1f       	adc	r24, r16
+   e:	91 1f       	adc	r25, r17
+  10:	08 95       	ret
+
+// ---- __cmpdi2
+lg/avr6/_cmpdi2.o:     file format elf32-avr
+
+
+Disassembly of section .text.libgcc:
+
+00000000 <__cmpdi2>:
+   0:	2a 15       	cp	r18, r10
+   2:	3b 05       	cpc	r19, r11
+   4:	4c 05       	cpc	r20, r12
+   6:	5d 05       	cpc	r21, r13
+   8:	6e 05       	cpc	r22, r14
+   a:	7f 05       	cpc	r23, r15
+   c:	80 07       	cpc	r24, r16
+   e:	91 07       	cpc	r25, r17
+  10:	08 95       	ret

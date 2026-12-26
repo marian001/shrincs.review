@@ -1,0 +1,3591 @@
+// msp430_elf_gcc_9.3.1_msp430f5529_O2
+// compiler: msp430-elf-gcc (Mitto Systems Limited - msp430-gcc 9.3.1.11) 9.3.1
+// cmd: msp430-elf-gcc -mmcu=msp430f5529 -I/home/marian/.hermes/cache/scratch/w1373/repo/p521/include -I/home/marian/.hermes/cache/scratch/w1373/repo/p521/src -I/home/marian/.hermes/cache/scratch/w1373/repo/src -S -o - /home/marian/.hermes/cache/scratch/w1435/probe_full.c -O2
+// source: rbitcoin-org/libsecp521r1 @ 5576d1da62415864b2046e0e208ad63f89d95258, unmodified p521/src/scalar_impl.h + field_impl.h
+// rc=0
+	.file	"probe_full.c"
+.text
+	.balign 2
+	.type	p521_sc_gte_n, @function
+p521_sc_gte_n:
+; start of function
+; framesize_regs:     14
+; framesize_locals:   22
+; framesize_outgoing: 0
+; framesize:          36
+; elim ap -> fp       16
+; elim fp -> sp       22
+; saved regs: R4 R5 R6 R7 R8 R9 R10
+	; start of prologue
+	PUSHM.W	#7, R10
+	SUB.W	#22, R1
+	; end of prologue
+	MOV.W	R12, @R1
+	MOV.W	#p521_sc_n+8, R5
+	MOV.W	#25609, 4(R1)
+	MOV.W	#-28360, 6(R1)
+	MOV.W	#-18658, 16(R1)
+	MOV.W	#-17553, 18(R1)
+	MOV.B	#0, R12
+	MOV.B	#0, R13
+	MOV.B	#0, R14
+	MOV.B	#0, R15
+	MOV.B	#1, R4
+	BR	#.L23
+.L25:
+	MOV.W	@R5, 4(R1)
+	MOV.W	2(R5), 6(R1)
+	MOV.W	4(R5), 16(R1)
+	MOV.W	6(R5), 18(R1)
+	ADD.W	#8, R5
+.L23:
+	MOV.W	@R1, R10
+	MOV.W	@R10, R6
+	MOV.W	2(R10), R7
+	MOV.W	4(R10), 2(R1)
+	MOV.W	6(R10), 8(R1)
+	ADD.W	#8, R10
+	MOV.W	R10, @R1
+	ADD.W	4(R1), R12
+	MOV.W	R4, R11
+	CMP.W	4(R1), R12 { JLO	.L2
+	MOV.B	#0, R11
+.L2:
+	MOV.W	6(R1), R9
+	ADD.W	R13, R9
+	MOV.B	#1, R13
+	CMP.W	6(R1), R9 { JLO	.L3
+	MOV.B	#0, R13
+.L3:
+	ADD.W	R9, R11
+	MOV.W	R4, R10
+	CMP.W	R9, R11 { JLO	.L4
+	MOV.B	#0, R10
+.L4:
+	BIS.W	R10, R13
+	MOV.B	#0, R10
+	ADD.W	R14, R13
+	MOV.W	R4, R9
+	CMP.W	R14, R13 { JLO	.L6
+	MOV.B	#0, R9
+.L6:
+	BIS.W	R9, R10
+	ADD.W	R10, R15
+	MOV.W	R6, R8 { SUB.W	R12, R8
+	MOV.W	R4, R10
+	CMP.W	R8, R6 { JLO	.L7
+	MOV.B	#0, R10
+.L7:
+	MOV.W	R7, R12 { SUB.W	R11, R12
+	MOV.B	#1, R14
+	CMP.W	R12, R7 { JLO	.L8
+	MOV.B	#0, R14
+.L8:
+	MOV.W	R12, R9 { SUB.W	R10, R9
+	MOV.W	R4, R10
+	CMP.W	R9, R12 { JLO	.L9
+	MOV.B	#0, R10
+.L9:
+	BIS.W	R10, R14
+	MOV.W	#0, R11 { SUB.W	R13, R11
+	MOV.B	#1, R12
+	CMP.W	#0, R13 { JNE	.L10
+	MOV.B	#0, R12
+.L10:
+	MOV.W	R11, R10 { SUB.W	R14, R10
+	MOV.W	R4, R13
+	CMP.W	R10, R11 { JLO	.L11
+	MOV.B	#0, R13
+.L11:
+	BIS.W	R13, R12
+	MOV.W	#0, R11 { SUB.W	R15, R11
+	SUB.W	R12, R11
+	MOV.B	#63, R12
+	CALL	#__mspabi_srall
+	MOV.W	R12, 10(R1)
+	MOV.W	R13, 12(R1)
+	MOV.W	R14, 14(R1)
+	MOV.W	R15, 20(R1)
+	MOV.W	R6, R8
+	MOV.W	R7, R9
+	MOV.W	2(R1), R10
+	MOV.W	8(R1), R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R12, 2(R1)
+	MOV.W	R13, R6
+	MOV.W	R14, R7
+	MOV.W	R15, 8(R1)
+	MOV.W	4(R1), R8
+	MOV.W	6(R1), R9
+	MOV.W	16(R1), R10
+	MOV.W	18(R1), R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R15, R9
+	MOV.W	2(R1), R8
+	SUB.W	R12, R8
+	MOV.W	R4, R15
+	CMP.W	R8, 2(R1) { JLO	.L12
+	MOV.B	#0, R15
+.L12:
+	MOV.W	R6, R12 { SUB.W	R13, R12
+	MOV.B	#1, R10
+	CMP.W	R12, R6 { JLO	.L13
+	MOV.B	#0, R10
+.L13:
+	MOV.W	R12, R13 { SUB.W	R15, R13
+	MOV.W	R4, R15
+	CMP.W	R13, R12 { JLO	.L14
+	MOV.B	#0, R15
+.L14:
+	BIS.W	R15, R10
+	MOV.W	R7, R15 { SUB.W	R14, R15
+	MOV.B	#1, R14
+	CMP.W	R15, R7 { JLO	.L15
+	MOV.B	#0, R14
+.L15:
+	MOV.W	R15, R12 { SUB.W	R10, R12
+	MOV.W	R4, R10
+	CMP.W	R12, R15 { JLO	.L16
+	MOV.B	#0, R10
+.L16:
+	BIS.W	R10, R14
+	MOV.W	8(R1), R15
+	SUB.W	R9, R15
+	SUB.W	R14, R15
+	ADD.W	10(R1), R8
+	MOV.W	R4, R9
+	CMP.W	10(R1), R8 { JLO	.L17
+	MOV.B	#0, R9
+.L17:
+	ADD.W	12(R1), R13
+	MOV.B	#1, R10
+	CMP.W	12(R1), R13 { JLO	.L18
+	MOV.B	#0, R10
+.L18:
+	ADD.W	R13, R9
+	MOV.W	R4, R14
+	CMP.W	R13, R9 { JLO	.L19
+	MOV.B	#0, R14
+.L19:
+	BIS.W	R14, R10
+	ADD.W	14(R1), R12
+	MOV.B	#1, R11
+	CMP.W	14(R1), R12 { JLO	.L20
+	MOV.B	#0, R11
+.L20:
+	ADD.W	R12, R10
+	MOV.W	R4, R13
+	CMP.W	R12, R10 { JLO	.L21
+	MOV.B	#0, R13
+.L21:
+	BIS.W	R13, R11
+	ADD.W	20(R1), R15
+	ADD.W	R15, R11
+	MOV.B	#63, R12
+	CALL	#__mspabi_srlll
+	MOV.W	#p521_sc_n+72, R10
+	CMP.W	R5, R10 { JNE	.L25
+	MOV.B	#1, R13
+	SUB.W	R12, R13
+	MOV.W	R13, R12
+	; start of epilogue
+	ADD.W	#22, R1
+	POPM.W	#7, r10
+	RET
+	.size	p521_sc_gte_n, .-p521_sc_gte_n
+	.balign 2
+	.type	p521_sc_csub_n, @function
+p521_sc_csub_n:
+; start of function
+; framesize_regs:     14
+; framesize_locals:   50
+; framesize_outgoing: 0
+; framesize:          64
+; elim ap -> fp       16
+; elim fp -> sp       50
+; saved regs: R4 R5 R6 R7 R8 R9 R10
+	; start of prologue
+	PUSHM.W	#7, R10
+	SUB.W	#50, R1
+	; end of prologue
+	MOV.W	R14, 48(R1)
+	MOV.W	48(R1), R10
+	MOV.W	R10, R15
+	RPT	#15 { RRAX.W	R15
+	MOV.B	#0, R7
+	SUB.W	R10, R7
+	MOV.W	R7, 44(R1)
+	MOV.B	#1, R9
+	CMP.W	#0, R10 { JNE	.L27
+	MOV.B	#0, R9
+.L27:
+	MOV.W	#0, R14 { SUB.W	R15, R14
+	MOV.B	#1, R8
+	CMP.W	#0, R15 { JNE	.L28
+	MOV.B	#0, R8
+.L28:
+	MOV.W	R14, R7
+	SUB.W	R9, R7
+	MOV.W	R7, 32(R1)
+	MOV.B	#1, R9
+	CMP.W	R7, R14 { JLO	.L29
+	MOV.B	#0, R9
+.L29:
+	BIS.W	R9, R8
+	MOV.B	#1, R9
+	CMP.W	#0, R14 { JNE	.L30
+	MOV.B	#0, R9
+.L30:
+	MOV.W	R14, R7
+	SUB.W	R8, R7
+	MOV.W	R7, 34(R1)
+	MOV.B	#1, R8
+	CMP.W	R7, R14 { JLO	.L31
+	MOV.B	#0, R8
+.L31:
+	BIS.W	R8, R9
+	SUB.W	R9, R14
+	MOV.W	R14, 40(R1)
+	MOV.W	R10, R7
+	ADD.W	#-1, R7
+	MOV.W	R7, 46(R1)
+	MOV.B	#1, R8
+	CMP.W	#0, R10 { JNE	.L32
+	MOV.B	#0, R8
+.L32:
+	MOV.W	R15, R14
+	ADD.W	#-1, R14
+	MOV.B	#1, R9
+	CMP.W	#0, R15 { JNE	.L33
+	MOV.B	#0, R9
+.L33:
+	ADD.W	R14, R8
+	MOV.W	R8, 36(R1)
+	MOV.B	#1, R10
+	CMP.W	R14, R8 { JLO	.L34
+	MOV.B	#0, R10
+.L34:
+	BIS.W	R10, R9
+	MOV.B	#1, R10
+	CMP.W	R15, R14 { JLO	.L35
+	MOV.B	#0, R10
+.L35:
+	ADD.W	R14, R9
+	MOV.W	R9, 38(R1)
+	MOV.B	#1, R15
+	CMP.W	R14, R9 { JLO	.L36
+	MOV.B	#0, R15
+.L36:
+	BIS.W	R15, R10
+	ADD.W	R14, R10
+	MOV.W	R10, 42(R1)
+	MOV.W	R13, 6(R1)
+	MOV.W	R12, 4(R1)
+	MOV.W	#p521_sc_n+8, 2(R1)
+	MOV.W	#25609, R10
+	MOV.W	#-28360, @R1
+	MOV.W	#-18658, 26(R1)
+	MOV.W	#-17553, 28(R1)
+	MOV.B	#0, R6
+	MOV.W	#0, 8(R1)
+	MOV.B	#0, R7
+	MOV.W	#0, 10(R1)
+	MOV.B	#1, R5
+	MOV.W	R10, R4
+	BR	#.L58
+.L59:
+	MOV.W	2(R1), R14
+	MOV.W	@R14, R4
+	MOV.W	2(R14), @R1
+	MOV.W	4(R14), 26(R1)
+	MOV.W	6(R14), 28(R1)
+	ADD.W	#8, R14
+	MOV.W	R14, 2(R1)
+.L58:
+	MOV.W	6(R1), R8
+	MOV.W	@R8, 12(R1)
+	MOV.W	2(R8), 14(R1)
+	MOV.W	4(R8), 20(R1)
+	MOV.W	6(R8), 22(R1)
+	ADD.W	#8, R8
+	MOV.W	R8, 6(R1)
+	ADD.W	R4, R6
+	MOV.W	R5, R14
+	CMP.W	R4, R6 { JLO	.L37
+	MOV.B	#0, R14
+.L37:
+	MOV.W	@R1, R13
+	ADD.W	8(R1), R13
+	MOV.B	#1, R10
+	CMP.W	@R1, R13 { JLO	.L38
+	MOV.B	#0, R10
+.L38:
+	ADD.W	R13, R14
+	MOV.W	R5, R12
+	CMP.W	R13, R14 { JLO	.L39
+	MOV.B	#0, R12
+.L39:
+	BIS.W	R12, R10
+	MOV.B	#0, R15
+	ADD.W	R7, R10
+	MOV.W	R5, R12
+	CMP.W	R7, R10 { JLO	.L41
+	MOV.B	#0, R12
+.L41:
+	BIS.W	R12, R15
+	ADD.W	10(R1), R15
+	MOV.W	12(R1), R7
+	SUB.W	R6, R7
+	MOV.W	R7, 18(R1)
+	MOV.W	R5, R9
+	CMP.W	R7, 12(R1) { JLO	.L42
+	MOV.B	#0, R9
+.L42:
+	MOV.W	14(R1), R12
+	SUB.W	R14, R12
+	MOV.B	#1, R13
+	CMP.W	R12, 14(R1) { JLO	.L43
+	MOV.B	#0, R13
+.L43:
+	MOV.W	R12, R7
+	SUB.W	R9, R7
+	MOV.W	R7, 16(R1)
+	MOV.W	R5, R14
+	CMP.W	R7, R12 { JLO	.L44
+	MOV.B	#0, R14
+.L44:
+	BIS.W	R14, R13
+	MOV.W	#0, R14 { SUB.W	R10, R14
+	MOV.B	#1, R12
+	CMP.W	#0, R10 { JNE	.L45
+	MOV.B	#0, R12
+.L45:
+	MOV.W	R14, R7
+	SUB.W	R13, R7
+	MOV.W	R7, 8(R1)
+	MOV.W	R5, R13
+	CMP.W	R7, R14 { JLO	.L46
+	MOV.B	#0, R13
+.L46:
+	BIS.W	R13, R12
+	MOV.W	#0, R13 { SUB.W	R15, R13
+	SUB.W	R12, R13
+	MOV.W	R13, 24(R1)
+	MOV.W	12(R1), R8
+	MOV.W	14(R1), R9
+	MOV.W	20(R1), R10
+	MOV.W	22(R1), R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R12, 10(R1)
+	MOV.W	R13, R6
+	MOV.W	R14, R7
+	MOV.W	R15, 30(R1)
+	MOV.W	R4, R8
+	MOV.W	@R1, R9
+	MOV.W	26(R1), R10
+	MOV.W	28(R1), R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	10(R1), R8
+	SUB.W	R12, R8
+	MOV.W	R8, @R1
+	MOV.W	R5, R10
+	CMP.W	R8, 10(R1) { JLO	.L47
+	MOV.B	#0, R10
+.L47:
+	MOV.W	R6, R12 { SUB.W	R13, R12
+	MOV.B	#1, R13
+	CMP.W	R12, R6 { JLO	.L48
+	MOV.B	#0, R13
+.L48:
+	MOV.W	R12, R6 { SUB.W	R10, R6
+	MOV.W	R5, R10
+	CMP.W	R6, R12 { JLO	.L49
+	MOV.B	#0, R10
+.L49:
+	BIS.W	R10, R13
+	MOV.W	R7, R10 { SUB.W	R14, R10
+	MOV.B	#1, R12
+	CMP.W	R10, R7 { JLO	.L50
+	MOV.B	#0, R12
+.L50:
+	MOV.W	R10, R7 { SUB.W	R13, R7
+	MOV.W	R5, R13
+	CMP.W	R7, R10 { JLO	.L51
+	MOV.B	#0, R13
+.L51:
+	BIS.W	R13, R12
+	MOV.W	30(R1), R4
+	SUB.W	R15, R4
+	SUB.W	R12, R4
+	MOV.W	18(R1), R8
+	MOV.W	16(R1), R9
+	MOV.W	8(R1), R10
+	MOV.W	24(R1), R11
+	MOV.B	#63, R12
+	CALL	#__mspabi_srall
+	MOV.W	@R1, R8
+	ADD.W	R12, R8
+	MOV.W	R5, R9
+	CMP.W	@R1, R8 { JLO	.L52
+	MOV.B	#0, R9
+.L52:
+	ADD.W	R6, R13
+	MOV.B	#1, R10
+	CMP.W	R6, R13 { JLO	.L53
+	MOV.B	#0, R10
+.L53:
+	ADD.W	R13, R9
+	MOV.W	R5, R12
+	CMP.W	R13, R9 { JLO	.L54
+	MOV.B	#0, R12
+.L54:
+	BIS.W	R12, R10
+	ADD.W	R7, R14
+	MOV.B	#1, R12
+	CMP.W	R7, R14 { JLO	.L55
+	MOV.B	#0, R12
+.L55:
+	ADD.W	R14, R10
+	MOV.W	R5, R13
+	CMP.W	R14, R10 { JLO	.L56
+	MOV.B	#0, R13
+.L56:
+	BIS.W	R13, R12
+	ADD.W	R15, R4
+	ADD.W	R12, R4
+	MOV.W	R4, R11
+	MOV.B	#63, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R12, R6
+	MOV.W	R13, 8(R1)
+	MOV.W	R14, R7
+	MOV.W	R15, 10(R1)
+	MOV.W	R4, R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_sllll
+	BIS.W	18(R1), R12
+	BIS.W	16(R1), R13
+	AND.W	44(R1), R12
+	AND.W	32(R1), R13
+	AND.W	34(R1), R14
+	AND.W	40(R1), R15
+	MOV.W	12(R1), R9
+	AND.W	46(R1), R9
+	MOV.W	14(R1), R10
+	AND.W	36(R1), R10
+	MOV.W	20(R1), R11
+	AND.W	38(R1), R11
+	MOV.W	R11, R4
+	MOV.W	22(R1), R8
+	AND.W	42(R1), R8
+	BIS.W	R9, R12
+	MOV.W	4(R1), R11
+	MOV.W	R12, @R11
+	BIS.W	R10, R13
+	MOV.W	R13, 2(R11)
+	BIS.W	R4, R14
+	MOV.W	R14, 4(R11)
+	BIS.W	R8, R15
+	MOV.W	R15, 6(R11)
+	ADD.W	#8, R11
+	MOV.W	R11, 4(R1)
+	MOV.W	#p521_sc_n+72, R12
+	CMP.W	2(R1), R12 { JNE	.L59
+	; start of epilogue
+	ADD.W	#50, R1
+	POPM.W	#7, r10
+	RET
+	.size	p521_sc_csub_n, .-p521_sc_csub_n
+	.balign 2
+	.type	p521_scalar_negate, @function
+p521_scalar_negate:
+; start of function
+; framesize_regs:     14
+; framesize_locals:   34
+; framesize_outgoing: 0
+; framesize:          48
+; elim ap -> fp       16
+; elim fp -> sp       34
+; saved regs: R4 R5 R6 R7 R8 R9 R10
+	; start of prologue
+	PUSHM.W	#7, R10
+	SUB.W	#34, R1
+	; end of prologue
+	MOV.W	R12, R7
+	MOV.W	R13, 4(R1)
+	MOV.W	R13, R5
+	ADD.W	#72, R5
+	MOV.W	R13, R12
+	MOV.B	#0, R8
+	MOV.B	#0, R9
+	MOV.B	#0, R10
+	MOV.B	#0, R11
+.L61:
+	MOV.W	@R12, R6
+	MOV.W	2(R12), R15
+	MOV.W	4(R12), R14
+	MOV.W	6(R12), R13
+	ADD.W	#8, R12
+	BIS.W	R6, R8
+	BIS.W	R15, R9
+	BIS.W	R14, R10
+	BIS.W	R13, R11
+	CMP.W	R12, R5 { JNE	.L61
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	BIS.W	R12, R8
+	BIS.W	R13, R9
+	BIS.W	R8, R9
+	MOV.W	#0, R8 { SUB.W	R9, R8
+	BIS.W	R8, R9
+	RPT	#15 { RRUX.W	R9
+	MOV.W	R9, 32(R1)
+	MOV.W	32(R1), R12
+	MOV.W	R12, R13
+	RPT	#15 { RRAX.W	R13
+	MOV.B	#0, R10
+	SUB.W	R12, R10
+	MOV.W	R10, 30(R1)
+	MOV.B	#1, R15
+	CMP.W	#0, R12 { JNE	.L62
+	MOV.B	#0, R15
+.L62:
+	MOV.W	#0, R12 { SUB.W	R13, R12
+	MOV.B	#1, R14
+	CMP.W	#0, R13 { JNE	.L63
+	MOV.B	#0, R14
+.L63:
+	MOV.W	R12, R13
+	SUB.W	R15, R13
+	MOV.W	R13, 24(R1)
+	MOV.B	#1, R13
+	CMP.W	24(R1), R12 { JLO	.L64
+	MOV.B	#0, R13
+.L64:
+	BIS.W	R13, R14
+	MOV.B	#1, R13
+	CMP.W	#0, R12 { JNE	.L65
+	MOV.B	#0, R13
+.L65:
+	MOV.W	R12, R15
+	SUB.W	R14, R15
+	MOV.W	R15, 26(R1)
+	MOV.B	#1, R14
+	CMP.W	R15, R12 { JLO	.L66
+	MOV.B	#0, R14
+.L66:
+	BIS.W	R14, R13
+	SUB.W	R13, R12
+	MOV.W	R12, 28(R1)
+	MOV.W	R7, 6(R1)
+	MOV.W	#p521_sc_n+8, 2(R1)
+	MOV.W	#25609, R8
+	MOV.W	#-28360, R9
+	MOV.W	#-18658, R10
+	MOV.W	#-17553, R11
+	MOV.B	#0, R5
+	MOV.W	#0, 8(R1)
+	MOV.B	#0, R6
+	MOV.W	#0, 10(R1)
+	MOV.B	#1, R4
+	BR	#.L88
+.L90:
+	MOV.W	2(R1), R7
+	MOV.W	@R7, R8
+	MOV.W	2(R7), R9
+	MOV.W	4(R7), R10
+	MOV.W	6(R7), R11
+	ADD.W	#8, R7
+	MOV.W	R7, 2(R1)
+.L88:
+	MOV.W	4(R1), R7
+	MOV.W	@R7, @R1
+	MOV.W	2(R7), 16(R1)
+	MOV.W	4(R7), 18(R1)
+	MOV.W	6(R7), 20(R1)
+	ADD.W	#8, R7
+	MOV.W	R7, 4(R1)
+	MOV.W	R8, R7 { SUB.W	R5, R7
+	MOV.W	R4, R14
+	CMP.W	R7, R8 { JLO	.L67
+	MOV.B	#0, R14
+.L67:
+	MOV.W	R9, R12 { SUB.W	8(R1), R12
+	MOV.B	#1, R13
+	CMP.W	R12, R9 { JLO	.L68
+	MOV.B	#0, R13
+.L68:
+	MOV.W	R12, R15 { SUB.W	R14, R15
+	MOV.W	R4, R14
+	CMP.W	R15, R12 { JLO	.L69
+	MOV.B	#0, R14
+.L69:
+	BIS.W	R14, R13
+	MOV.W	#0, R5 { SUB.W	R6, R5
+	MOV.B	#1, R12
+	CMP.W	#0, R6 { JNE	.L70
+	MOV.B	#0, R12
+.L70:
+	MOV.W	R5, R14 { SUB.W	R13, R14
+	MOV.W	R4, R13
+	CMP.W	R14, R5 { JLO	.L71
+	MOV.B	#0, R13
+.L71:
+	BIS.W	R13, R12
+	MOV.B	#0, R13
+	SUB.W	10(R1), R13
+	SUB.W	R12, R13
+	MOV.W	R7, R12
+	SUB.W	@R1, R12
+	MOV.W	R12, 14(R1)
+	MOV.W	R4, R6
+	CMP.W	R12, R7 { JLO	.L72
+	MOV.B	#0, R6
+.L72:
+	MOV.W	R15, R7 { SUB.W	16(R1), R7
+	MOV.B	#1, R12
+	CMP.W	R7, R15 { JLO	.L73
+	MOV.B	#0, R12
+.L73:
+	MOV.W	R7, R15
+	SUB.W	R6, R15
+	MOV.W	R15, 12(R1)
+	MOV.W	R4, R15
+	CMP.W	12(R1), R7 { JLO	.L74
+	MOV.B	#0, R15
+.L74:
+	BIS.W	R15, R12
+	MOV.B	#0, R15
+	MOV.W	R14, R7
+	SUB.W	R12, R7
+	MOV.W	R7, 8(R1)
+	MOV.W	R4, R12
+	CMP.W	R7, R14 { JLO	.L76
+	MOV.B	#0, R12
+.L76:
+	BIS.W	R12, R15
+	SUB.W	R15, R13
+	MOV.W	R13, 10(R1)
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R12, R5
+	MOV.W	R13, R6
+	MOV.W	R14, R7
+	MOV.W	R15, 22(R1)
+	MOV.W	@R1, R8
+	MOV.W	16(R1), R9
+	MOV.W	18(R1), R10
+	MOV.W	20(R1), R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R5, R10
+	SUB.W	R12, R10
+	MOV.W	R10, @R1
+	MOV.W	R4, R10
+	CMP.W	@R1, R5 { JLO	.L77
+	MOV.B	#0, R10
+.L77:
+	MOV.W	R6, R12 { SUB.W	R13, R12
+	MOV.B	#1, R13
+	CMP.W	R12, R6 { JLO	.L78
+	MOV.B	#0, R13
+.L78:
+	MOV.W	R12, R6 { SUB.W	R10, R6
+	MOV.W	R4, R10
+	CMP.W	R6, R12 { JLO	.L79
+	MOV.B	#0, R10
+.L79:
+	BIS.W	R10, R13
+	MOV.W	R7, R10 { SUB.W	R14, R10
+	MOV.B	#1, R12
+	CMP.W	R10, R7 { JLO	.L80
+	MOV.B	#0, R12
+.L80:
+	MOV.W	R10, R7 { SUB.W	R13, R7
+	MOV.W	R4, R13
+	CMP.W	R7, R10 { JLO	.L81
+	MOV.B	#0, R13
+.L81:
+	BIS.W	R13, R12
+	MOV.W	22(R1), R5
+	SUB.W	R15, R5
+	SUB.W	R12, R5
+	MOV.W	14(R1), R8
+	MOV.W	12(R1), R9
+	MOV.W	8(R1), R10
+	MOV.W	10(R1), R11
+	MOV.B	#63, R12
+	CALL	#__mspabi_srall
+	MOV.W	@R1, R8
+	ADD.W	R12, R8
+	MOV.W	R4, R9
+	CMP.W	@R1, R8 { JLO	.L82
+	MOV.B	#0, R9
+.L82:
+	ADD.W	R6, R13
+	MOV.B	#1, R10
+	CMP.W	R6, R13 { JLO	.L83
+	MOV.B	#0, R10
+.L83:
+	ADD.W	R13, R9
+	MOV.W	R4, R12
+	CMP.W	R13, R9 { JLO	.L84
+	MOV.B	#0, R12
+.L84:
+	BIS.W	R12, R10
+	ADD.W	R7, R14
+	MOV.B	#1, R12
+	CMP.W	R7, R14 { JLO	.L85
+	MOV.B	#0, R12
+.L85:
+	ADD.W	R14, R10
+	MOV.W	R4, R13
+	CMP.W	R14, R10 { JLO	.L86
+	MOV.B	#0, R13
+.L86:
+	BIS.W	R13, R12
+	ADD.W	R15, R5
+	MOV.W	R12, R7
+	ADD.W	R5, R7
+	MOV.W	R7, R11
+	MOV.B	#63, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R12, R5
+	MOV.W	R13, 8(R1)
+	MOV.W	R14, R6
+	MOV.W	R15, 10(R1)
+	MOV.W	R7, R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_sllll
+	BIS.W	14(R1), R12
+	BIS.W	12(R1), R13
+	AND.W	30(R1), R12
+	MOV.W	6(R1), R7
+	MOV.W	R12, @R7
+	AND.W	24(R1), R13
+	MOV.W	R13, 2(R7)
+	AND.W	26(R1), R14
+	MOV.W	R14, 4(R7)
+	AND.W	28(R1), R15
+	MOV.W	R15, 6(R7)
+	ADD.W	#8, R7
+	MOV.W	R7, 6(R1)
+	MOV.W	#p521_sc_n+72, R10
+	CMP.W	2(R1), R10 { JNE	.L90
+	; start of epilogue
+	ADD.W	#34, R1
+	POPM.W	#7, r10
+	RET
+	.size	p521_scalar_negate, .-p521_scalar_negate
+	.global	__mspabi_mpyll
+	.balign 2
+	.type	p521_scalar_set_b66, @function
+p521_scalar_set_b66:
+; start of function
+; framesize_regs:     14
+; framesize_locals:   200
+; framesize_outgoing: 0
+; framesize:          214
+; elim ap -> fp       16
+; elim fp -> sp       200
+; saved regs: R4 R5 R6 R7 R8 R9 R10
+	; start of prologue
+	PUSHM.W	#7, R10
+	SUB.W	#200, R1
+	; end of prologue
+	MOV.W	R12, 54(R1)
+	MOV.W	R13, 16(R1)
+	MOV.W	R14, 12(R1)
+	ADD.W	#58, R13
+	MOV.W	R13, 6(R1)
+	MOV.W	R1, R8
+	ADD.W	#56, R8
+	MOV.W	R8, 2(R1)
+	MOV.W	R8, 8(R1)
+	MOV.W	R1, R12
+	ADD.W	#120, R12
+	MOV.W	R12, 10(R1)
+	MOV.W	R13, 4(R1)
+.L92:
+	MOV.W	4(R1), R13
+	MOV.B	@R13, R8
+	MOV.B	#0, R9
+	MOV.B	#0, R10
+	MOV.B	#0, R11
+	MOV.B	#56, R12
+	CALL	#__mspabi_sllll
+	MOV.W	R12, R7
+	MOV.W	R13, R4
+	MOV.W	R14, R5
+	MOV.W	R15, R6
+	MOV.W	4(R1), R14
+	MOV.B	1(R14), R8
+	MOV.B	#0, R11
+	MOV.B	#48, R12
+	CALL	#__mspabi_sllll
+	BIS.W	R12, R7
+	BIS.W	R13, R4
+	BIS.W	R14, R5
+	BIS.W	R15, R6
+	MOV.W	4(R1), R15
+	MOV.B	7(R15), R15
+	BIS.W	R15, R7
+	MOV.W	4(R1), R12
+	MOV.B	2(R12), R8
+	MOV.B	#0, R11
+	MOV.B	#40, R12
+	CALL	#__mspabi_sllll
+	BIS.W	R12, R7
+	BIS.W	R13, R4
+	BIS.W	R14, R5
+	BIS.W	R15, R6
+	MOV.W	4(R1), R13
+	MOV.B	3(R13), R8
+	MOV.B	#0, R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_sllll
+	BIS.W	R12, R7
+	BIS.W	R13, R4
+	BIS.W	R14, R5
+	BIS.W	R15, R6
+	MOV.W	4(R1), R14
+	MOV.B	4(R14), R8
+	MOV.B	#0, R11
+	MOV.B	#24, R12
+	CALL	#__mspabi_sllll
+	BIS.W	R12, R7
+	BIS.W	R13, R4
+	BIS.W	R14, R5
+	BIS.W	R15, R6
+	MOV.W	4(R1), R15
+	MOV.B	5(R15), R8
+	MOV.B	#0, R11
+	MOV.B	#16, R12
+	CALL	#__mspabi_sllll
+	BIS.W	R12, R7
+	BIS.W	R13, R4
+	BIS.W	R14, R5
+	BIS.W	R15, R6
+	MOV.W	4(R1), R12
+	MOV.B	6(R12), R8
+	MOV.B	#0, R11
+	MOV.B	#8, R12
+	CALL	#__mspabi_sllll
+	BIS.W	R12, R7
+	MOV.W	8(R1), R8
+	MOV.W	R7, @R8
+	BIS.W	R4, R13
+	MOV.W	R13, 2(R8)
+	BIS.W	R14, R5
+	MOV.W	R5, 4(R8)
+	BIS.W	R15, R6
+	MOV.W	R6, 6(R8)
+	ADD.W	#8, R8
+	MOV.W	R8, 8(R1)
+	ADD.W	#-8, 4(R1)
+	CMP.W	R8, 10(R1) { JNE	.L92
+	MOV.W	16(R1), R13
+	MOV.B	@R13, R12
+	RPT	#8 { RLAX.W	R12
+	MOV.B	1(R13), R14
+	BIS.W	R12, R14
+	MOV.W	R14, 8(R1)
+	MOV.W	R14, 120(R1)
+	MOV.W	#0, 122(R1)
+	MOV.W	#0, 124(R1)
+	MOV.W	#0, 126(R1)
+	MOV.W	R14, R8
+	MOV.B	#0, R11
+	MOV.B	#9, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R12, 34(R1)
+	MOV.W	R13, 36(R1)
+	MOV.W	R14, 38(R1)
+	MOV.W	R15, 40(R1)
+	CMP.W	#0, 12(R1) { JEQ	.L93
+	MOV.W	R1, R12
+	ADD.W	#56, R12
+	CALL	#p521_sc_gte_n
+	MOV.W	R12, R7
+	MOV.B	#0, R8
+	SUB.W	34(R1), R8
+	MOV.B	#1, R14
+	CMP.W	#0, 34(R1) { JEQ	.L154
+	MOV.B	#0, R12
+	SUB.W	36(R1), R12
+	MOV.B	#1, R13
+	CMP.W	#0, 36(R1) { JEQ	.L155
+.L95:
+	MOV.W	R12, R9 { SUB.W	R14, R9
+	MOV.B	#1, R14
+	CMP.W	R9, R12 { JHS	.L156
+.L96:
+	BIS.W	R14, R13
+	MOV.B	#0, R14
+	SUB.W	38(R1), R14
+	MOV.B	#1, R12
+	CMP.W	#0, 38(R1) { JEQ	.L157
+.L97:
+	MOV.W	R14, R10 { SUB.W	R13, R10
+	MOV.B	#1, R13
+	CMP.W	R10, R14 { JHS	.L158
+.L98:
+	BIS.W	R13, R12
+	MOV.B	#0, R11
+	SUB.W	40(R1), R11
+	SUB.W	R12, R11
+	BIS.W	34(R1), R8
+	BIS.W	36(R1), R9
+	BIS.W	38(R1), R10
+	BIS.W	40(R1), R11
+	MOV.B	#63, R12
+	CALL	#__mspabi_srlll
+	BIS.W	R7, R12
+	MOV.W	12(R1), R15
+	MOV.W	R12, @R15
+	MOV.W	16(R1), R8
+	MOV.B	@R8, R12
+	RPT	#8 { RLAX.W	R12
+	MOV.B	1(R8), R10
+	BIS.W	R12, R10
+	MOV.W	R10, 8(R1)
+	MOV.W	R10, R8
+	MOV.B	#0, R9
+	MOV.B	#0, R10
+	MOV.B	#0, R11
+	MOV.B	#9, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R12, 34(R1)
+	MOV.W	R13, 36(R1)
+	MOV.W	R14, 38(R1)
+	MOV.W	R15, 40(R1)
+.L93:
+	MOV.W	R1, R12
+	ADD.W	#128, R12
+	MOV.W	R12, @R1
+	MOV.W	R1, R13
+	ADD.W	#192, R13
+	MOV.W	R13, 10(R1)
+	MOV.W	R12, 4(R1)
+.L99:
+	MOV.W	6(R1), R15
+	MOV.B	@R15, R8
+	MOV.B	#0, R9
+	MOV.B	#0, R10
+	MOV.B	#0, R11
+	MOV.B	#56, R12
+	CALL	#__mspabi_sllll
+	MOV.W	R12, R7
+	MOV.W	R13, R4
+	MOV.W	R14, R5
+	MOV.W	R15, R6
+	MOV.W	6(R1), R12
+	MOV.B	1(R12), R8
+	MOV.B	#0, R11
+	MOV.B	#48, R12
+	CALL	#__mspabi_sllll
+	BIS.W	R12, R7
+	BIS.W	R13, R4
+	BIS.W	R14, R5
+	BIS.W	R15, R6
+	MOV.W	6(R1), R13
+	MOV.B	7(R13), R13
+	BIS.W	R13, R7
+	MOV.W	6(R1), R14
+	MOV.B	2(R14), R8
+	MOV.B	#0, R11
+	MOV.B	#40, R12
+	CALL	#__mspabi_sllll
+	BIS.W	R12, R7
+	BIS.W	R13, R4
+	BIS.W	R14, R5
+	BIS.W	R15, R6
+	MOV.W	6(R1), R15
+	MOV.B	3(R15), R8
+	MOV.B	#0, R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_sllll
+	BIS.W	R12, R7
+	BIS.W	R13, R4
+	BIS.W	R14, R5
+	BIS.W	R15, R6
+	MOV.W	6(R1), R12
+	MOV.B	4(R12), R8
+	MOV.B	#0, R11
+	MOV.B	#24, R12
+	CALL	#__mspabi_sllll
+	BIS.W	R12, R7
+	BIS.W	R13, R4
+	BIS.W	R14, R5
+	BIS.W	R15, R6
+	MOV.W	6(R1), R13
+	MOV.B	5(R13), R8
+	MOV.B	#0, R11
+	MOV.B	#16, R12
+	CALL	#__mspabi_sllll
+	BIS.W	R12, R7
+	BIS.W	R13, R4
+	BIS.W	R14, R5
+	BIS.W	R15, R6
+	MOV.W	6(R1), R14
+	MOV.B	6(R14), R8
+	MOV.B	#0, R11
+	MOV.B	#8, R12
+	CALL	#__mspabi_sllll
+	BIS.W	R12, R7
+	MOV.W	4(R1), R8
+	MOV.W	R7, @R8
+	BIS.W	R4, R13
+	MOV.W	R13, 2(R8)
+	BIS.W	R14, R5
+	MOV.W	R5, 4(R8)
+	BIS.W	R15, R6
+	MOV.W	R6, 6(R8)
+	ADD.W	#8, R8
+	MOV.W	R8, 4(R1)
+	ADD.W	#-8, 6(R1)
+	CMP.W	R8, 10(R1) { JNE	.L99
+	MOV.W	8(R1), R10
+	AND.W	#511, R10
+	MOV.W	R10, 192(R1)
+	MOV.W	#0, 194(R1)
+	MOV.W	#0, 196(R1)
+	MOV.W	#0, 198(R1)
+	MOV.W	#p521_sc_nc+8, 16(R1)
+	MOV.B	#168, R12
+	ADD.W	R1, R12
+	MOV.W	R12, 52(R1)
+	MOV.W	R1, R13
+	ADD.W	#128, R13
+	MOV.W	R13, 6(R1)
+	MOV.W	#-25609, R8
+	MOV.W	#28359, R9
+	MOV.W	#18657, R4
+	MOV.W	#17552, 12(R1)
+	MOV.W	#0, 4(R1)
+	MOV.W	#0, 14(R1)
+	MOV.W	#0, 10(R1)
+	MOV.W	#0, 8(R1)
+	MOV.B	#1, R5
+	MOV.W	R4, 22(R1)
+.L136:
+	MOV.W	34(R1), R12
+	MOV.W	36(R1), R13
+	MOV.W	38(R1), R14
+	MOV.W	40(R1), R15
+	MOV.B	#0, R10
+	MOV.B	#0, R11
+	CALL	#__mspabi_mpyll
+	MOV.W	R12, R4
+	MOV.W	R13, R6
+	MOV.W	R14, 18(R1)
+	MOV.W	R15, R7
+	MOV.W	22(R1), R10
+	MOV.W	12(R1), R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R12, R8
+	MOV.W	R13, R9
+	MOV.W	R14, R10
+	MOV.W	R15, R11
+	MOV.W	34(R1), R12
+	MOV.W	36(R1), R13
+	MOV.W	38(R1), R14
+	MOV.W	40(R1), R15
+	CALL	#__mspabi_mpyll
+	MOV.W	R12, 24(R1)
+	MOV.W	R13, 28(R1)
+	MOV.W	R14, 42(R1)
+	MOV.W	R15, 44(R1)
+	MOV.W	R4, R8
+	MOV.W	R6, R9
+	MOV.W	18(R1), R10
+	MOV.W	R7, R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	24(R1), R8
+	ADD.W	R12, R8
+	MOV.W	R8, 22(R1)
+	MOV.W	R5, R9
+	CMP.W	R12, R8 { JLO	.L100
+	MOV.B	#0, R9
+.L100:
+	MOV.W	28(R1), R10
+	ADD.W	R13, R10
+	MOV.B	#1, R12
+	CMP.W	R13, R10 { JLO	.L101
+	MOV.B	#0, R12
+.L101:
+	ADD.W	R10, R9
+	MOV.W	R9, 12(R1)
+	MOV.W	R5, R13
+	CMP.W	R10, R9 { JLO	.L102
+	MOV.B	#0, R13
+.L102:
+	BIS.W	R13, R12
+	MOV.B	#0, R13
+	ADD.W	R14, R12
+	MOV.W	R12, 18(R1)
+	MOV.W	R5, R12
+	CMP.W	R14, 18(R1) { JLO	.L104
+	MOV.B	#0, R12
+.L104:
+	BIS.W	R12, R13
+	ADD.W	R15, R13
+	MOV.W	R13, 26(R1)
+	MOV.W	22(R1), R8
+	MOV.W	12(R1), R9
+	MOV.W	18(R1), R10
+	MOV.W	R13, R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_sllll
+	MOV.W	R14, 46(R1)
+	MOV.W	R15, 48(R1)
+	BIS.W	R12, R4
+	BIS.W	R13, R6
+	MOV.W	6(R1), R10
+	MOV.W	@R10, R8
+	MOV.W	2(R10), R9
+	MOV.W	R10, R12
+	MOV.W	4(R10), R10
+	MOV.W	6(R12), R11
+	ADD.W	#8, R12
+	MOV.W	R12, 6(R1)
+	MOV.W	R8, R14
+	ADD.W	R4, R14
+	MOV.W	R5, R12
+	CMP.W	R8, R14 { JLO	.L105
+	MOV.B	#0, R12
+.L105:
+	MOV.W	R9, R15
+	ADD.W	R6, R15
+	MOV.B	#1, R13
+	CMP.W	R9, R15 { JLO	.L106
+	MOV.B	#0, R13
+.L106:
+	ADD.W	R15, R12
+	MOV.W	R5, R7
+	CMP.W	R15, R12 { JLO	.L107
+	MOV.B	#0, R7
+.L107:
+	BIS.W	R7, R13
+	MOV.W	4(R1), R15
+	ADD.W	R14, R15
+	MOV.W	R15, 4(R1)
+	MOV.W	R5, R7
+	CMP.W	R14, R15 { JLO	.L110
+	MOV.B	#0, R7
+.L110:
+	MOV.W	14(R1), R15
+	ADD.W	R12, R15
+	MOV.B	#1, R14
+	CMP.W	R12, R15 { JLO	.L111
+	MOV.B	#0, R14
+.L111:
+	ADD.W	R15, R7
+	MOV.W	R7, 14(R1)
+	MOV.W	R5, R12
+	CMP.W	R15, R7 { JLO	.L112
+	MOV.B	#0, R12
+.L112:
+	BIS.W	R12, R14
+	MOV.W	10(R1), R12
+	ADD.W	R13, R12
+	MOV.B	#1, R15
+	CMP.W	R13, R12 { JLO	.L113
+	MOV.B	#0, R15
+.L113:
+	ADD.W	R12, R14
+	MOV.W	R14, 20(R1)
+	MOV.W	R5, R13
+	CMP.W	R12, R14 { JLO	.L114
+	MOV.B	#0, R13
+.L114:
+	BIS.W	R13, R15
+	ADD.W	8(R1), R15
+	MOV.W	R15, 8(R1)
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R12, 10(R1)
+	MOV.W	R13, 30(R1)
+	MOV.W	R14, 32(R1)
+	MOV.W	R15, 50(R1)
+	MOV.W	R4, R8
+	MOV.W	R6, R9
+	MOV.W	46(R1), R10
+	MOV.W	48(R1), R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	10(R1), R7
+	ADD.W	R12, R7
+	MOV.W	R5, R12
+	CMP.W	10(R1), R7 { JLO	.L115
+	MOV.B	#0, R12
+.L115:
+	ADD.W	30(R1), R13
+	MOV.B	#1, R4
+	CMP.W	30(R1), R13 { JLO	.L116
+	MOV.B	#0, R4
+.L116:
+	ADD.W	R13, R12
+	MOV.W	R12, 10(R1)
+	MOV.W	R5, R12
+	CMP.W	R13, 10(R1) { JLO	.L117
+	MOV.B	#0, R12
+.L117:
+	BIS.W	R12, R4
+	ADD.W	32(R1), R14
+	MOV.B	#1, R12
+	CMP.W	32(R1), R14 { JLO	.L118
+	MOV.B	#0, R12
+.L118:
+	ADD.W	R14, R4
+	MOV.W	R5, R13
+	CMP.W	R14, R4 { JLO	.L119
+	MOV.B	#0, R13
+.L119:
+	BIS.W	R13, R12
+	MOV.W	50(R1), R6
+	ADD.W	R15, R6
+	ADD.W	R12, R6
+	MOV.W	4(R1), R8
+	MOV.W	14(R1), R9
+	MOV.W	20(R1), R10
+	MOV.W	8(R1), R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	ADD.W	R7, R12
+	MOV.W	R12, 20(R1)
+	MOV.W	R5, R12
+	CMP.W	R7, 20(R1) { JLO	.L120
+	MOV.B	#0, R12
+.L120:
+	ADD.W	10(R1), R13
+	MOV.B	#1, R7
+	CMP.W	10(R1), R13 { JLO	.L121
+	MOV.B	#0, R7
+.L121:
+	ADD.W	R13, R12
+	MOV.W	R12, 8(R1)
+	MOV.W	R5, R12
+	CMP.W	R13, 8(R1) { JLO	.L122
+	MOV.B	#0, R12
+.L122:
+	BIS.W	R12, R7
+	ADD.W	R4, R14
+	MOV.B	#1, R12
+	CMP.W	R4, R14 { JLO	.L123
+	MOV.B	#0, R12
+.L123:
+	ADD.W	R14, R7
+	MOV.W	R5, R13
+	CMP.W	R14, R7 { JLO	.L124
+	MOV.B	#0, R13
+.L124:
+	BIS.W	R13, R12
+	ADD.W	R6, R15
+	ADD.W	R15, R12
+	MOV.W	R12, 10(R1)
+	MOV.W	20(R1), R8
+	MOV.W	8(R1), R9
+	MOV.W	R7, R10
+	MOV.W	R12, R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_sllll
+	BIS.W	4(R1), R12
+	MOV.W	6(R1), R8
+	MOV.W	R12, -8(R8)
+	BIS.W	14(R1), R13
+	MOV.W	R13, -6(R8)
+	MOV.W	R14, -4(R8)
+	MOV.W	R15, -2(R8)
+	MOV.W	24(R1), R8
+	MOV.W	28(R1), R9
+	MOV.W	42(R1), R10
+	MOV.W	44(R1), R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R12, R4
+	MOV.W	R13, R6
+	MOV.W	R14, 14(R1)
+	MOV.W	R15, 24(R1)
+	MOV.W	22(R1), R8
+	MOV.W	12(R1), R9
+	MOV.W	18(R1), R10
+	MOV.W	26(R1), R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	ADD.W	R4, R12
+	MOV.W	R12, 12(R1)
+	MOV.W	R5, R12
+	CMP.W	R4, 12(R1) { JLO	.L125
+	MOV.B	#0, R12
+.L125:
+	ADD.W	R6, R13
+	MOV.B	#1, R4
+	CMP.W	R6, R13 { JLO	.L126
+	MOV.B	#0, R4
+.L126:
+	ADD.W	R13, R12
+	MOV.W	R12, 4(R1)
+	MOV.W	R5, R12
+	CMP.W	R13, 4(R1) { JLO	.L127
+	MOV.B	#0, R12
+.L127:
+	BIS.W	R12, R4
+	ADD.W	14(R1), R14
+	MOV.B	#1, R12
+	CMP.W	14(R1), R14 { JLO	.L128
+	MOV.B	#0, R12
+.L128:
+	ADD.W	R14, R4
+	MOV.W	R5, R13
+	CMP.W	R14, R4 { JLO	.L129
+	MOV.B	#0, R13
+.L129:
+	BIS.W	R13, R12
+	MOV.W	24(R1), R6
+	ADD.W	R15, R6
+	ADD.W	R12, R6
+	MOV.W	20(R1), R8
+	MOV.W	8(R1), R9
+	MOV.W	R7, R10
+	MOV.W	10(R1), R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R13, R9
+	MOV.W	R14, R10
+	MOV.W	R15, R14
+	ADD.W	12(R1), R12
+	MOV.W	R5, R15
+	CMP.W	12(R1), R12 { JLO	.L130
+	MOV.B	#0, R15
+.L130:
+	ADD.W	4(R1), R9
+	MOV.B	#1, R13
+	CMP.W	4(R1), R9 { JLO	.L131
+	MOV.B	#0, R13
+.L131:
+	ADD.W	R9, R15
+	MOV.W	R5, R8
+	CMP.W	R9, R15 { JLO	.L132
+	MOV.B	#0, R8
+.L132:
+	BIS.W	R8, R13
+	ADD.W	R4, R10
+	MOV.B	#1, R9
+	CMP.W	R4, R10 { JLO	.L133
+	MOV.B	#0, R9
+.L133:
+	ADD.W	R10, R13
+	MOV.W	R5, R8
+	CMP.W	R10, R13 { JLO	.L134
+	MOV.B	#0, R8
+.L134:
+	BIS.W	R8, R9
+	ADD.W	R6, R14
+	MOV.W	R12, 4(R1)
+	MOV.W	R15, 14(R1)
+	MOV.W	R13, 10(R1)
+	ADD.W	R14, R9
+	MOV.W	R9, 8(R1)
+	CMP.W	6(R1), 52(R1) { JEQ	.L135
+	MOV.W	16(R1), R10
+	MOV.W	@R10, R8
+	MOV.W	2(R10), R9
+	MOV.W	4(R10), 22(R1)
+	MOV.W	6(R10), 12(R1)
+	ADD.W	#8, R10
+	MOV.W	R10, 16(R1)
+	BR	#.L136
+.L135:
+	MOV.W	R1, R4
+	ADD.W	#168, R4
+	MOV.B	#200, R12
+	ADD.W	R1, R12
+	MOV.W	R12, 18(R1)
+	MOV.W	14(R1), R6
+	MOV.W	10(R1), R5
+.L147:
+	MOV.W	@R4, R8
+	MOV.W	2(R4), R9
+	MOV.W	4(R4), R10
+	MOV.W	6(R4), R11
+	ADD.W	#8, R4
+	MOV.W	4(R1), R13
+	ADD.W	R8, R13
+	MOV.W	R13, 16(R1)
+	MOV.B	#1, R12
+	CMP.W	R8, R13 { JLO	.L137
+	MOV.B	#0, R12
+.L137:
+	ADD.W	R9, R6
+	MOV.B	#1, R7
+	CMP.W	R9, R6 { JLO	.L138
+	MOV.B	#0, R7
+.L138:
+	ADD.W	R6, R12
+	MOV.W	R12, 6(R1)
+	MOV.B	#1, R12
+	CMP.W	R6, 6(R1) { JLO	.L139
+	MOV.B	#0, R12
+.L139:
+	BIS.W	R12, R7
+	MOV.B	#0, R6
+	ADD.W	R5, R7
+	MOV.B	#1, R12
+	CMP.W	R5, R7 { JLO	.L141
+	MOV.B	#0, R12
+.L141:
+	BIS.W	R12, R6
+	ADD.W	8(R1), R6
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R12, 4(R1)
+	MOV.W	R13, R5
+	MOV.W	R14, 8(R1)
+	MOV.W	R15, 12(R1)
+	MOV.W	16(R1), R8
+	MOV.W	6(R1), R9
+	MOV.W	R7, R10
+	MOV.W	R6, R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	4(R1), R8
+	ADD.W	R12, R8
+	MOV.B	#1, R9
+	CMP.W	4(R1), R8 { JLO	.L142
+	MOV.B	#0, R9
+.L142:
+	ADD.W	R5, R13
+	MOV.B	#1, R10
+	CMP.W	R5, R13 { JLO	.L143
+	MOV.B	#0, R10
+.L143:
+	ADD.W	R13, R9
+	MOV.B	#1, R12
+	CMP.W	R13, R9 { JLO	.L144
+	MOV.B	#0, R12
+.L144:
+	BIS.W	R12, R10
+	ADD.W	8(R1), R14
+	MOV.B	#1, R7
+	CMP.W	8(R1), R14 { JLO	.L145
+	MOV.B	#0, R7
+.L145:
+	ADD.W	R14, R10
+	MOV.B	#1, R12
+	CMP.W	R14, R10 { JLO	.L146
+	MOV.B	#0, R12
+.L146:
+	BIS.W	R12, R7
+	ADD.W	12(R1), R15
+	ADD.W	R15, R7
+	MOV.W	R7, R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R12, 4(R1)
+	MOV.W	R13, R6
+	MOV.W	R14, R5
+	MOV.W	R15, 8(R1)
+	MOV.W	R7, R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_sllll
+	BIS.W	16(R1), R12
+	MOV.W	R12, -8(R4)
+	BIS.W	6(R1), R13
+	MOV.W	R13, -6(R4)
+	MOV.W	R14, -4(R4)
+	MOV.W	R15, -2(R4)
+	CMP.W	R4, 18(R1) { JNE	.L147
+	MOV.W	R1, R12
+	ADD.W	#128, R12
+	CALL	#p521_sc_gte_n
+	MOV.W	R12, R14
+	MOV.W	R1, R13
+	ADD.W	#128, R13
+	MOV.W	54(R1), R12
+	CALL	#p521_sc_csub_n
+	MOV.B	#72, R14
+	MOV.B	#0, R13
+	MOV.W	R1, R12
+	ADD.W	#128, R12
+	CALL	#memset
+	MOV.W	@R1, R14
+	MOV.B	#72, R14
+	MOV.B	#0, R13
+	MOV.W	R1, R12
+	ADD.W	#56, R12
+	CALL	#memset
+	MOV.W	2(R1), R15
+	; start of epilogue
+	ADD.W	#200, R1
+	POPM.W	#7, r10
+	RET
+.L158:
+	MOV.B	#0, R13
+	BR	#.L98
+.L157:
+	MOV.B	#0, R12
+	MOV.W	R14, R10 { SUB.W	R13, R10
+	MOV.B	#1, R13
+	CMP.W	R10, R14 { JLO	.L98
+	BR	#.L158
+.L156:
+	MOV.B	#0, R14
+	BIS.W	R14, R13
+	MOV.B	#0, R14
+	SUB.W	38(R1), R14
+	MOV.B	#1, R12
+	CMP.W	#0, 38(R1) { JNE	.L97
+	BR	#.L157
+.L155:
+	MOV.B	#0, R13
+	MOV.W	R12, R9 { SUB.W	R14, R9
+	MOV.B	#1, R14
+	CMP.W	R9, R12 { JLO	.L96
+	BR	#.L156
+.L154:
+	MOV.B	#0, R14
+	MOV.B	#0, R12
+	SUB.W	36(R1), R12
+	MOV.B	#1, R13
+	CMP.W	#0, 36(R1) { JNE	.L95
+	BR	#.L155
+	.size	p521_scalar_set_b66, .-p521_scalar_set_b66
+	.balign 2
+	.global	w1435_subb
+	.type	w1435_subb, @function
+w1435_subb:
+; start of function
+; attributes: 
+; framesize_regs:     14
+; framesize_locals:   20
+; framesize_outgoing: 0
+; framesize:          34
+; elim ap -> fp       16
+; elim fp -> sp       20
+; saved regs: R4 R5 R6 R7 R8 R9 R10
+	; start of prologue
+	PUSHM.W	#7, R10
+	SUB.W	#20, R1
+	; end of prologue
+	MOV.W	R12, 2(R1)
+	MOV.W	R13, 4(R1)
+	MOV.W	36(R1), R8
+	MOV.W	38(R1), R9
+	MOV.W	40(R1), R10
+	MOV.W	42(R1), R11
+	MOV.W	44(R1), R4
+	MOV.W	46(R1), 12(R1)
+	MOV.W	48(R1), 14(R1)
+	MOV.W	50(R1), 16(R1)
+	MOV.W	52(R1), R6
+	MOV.W	54(R1), @R1
+	MOV.W	56(R1), 6(R1)
+	MOV.W	58(R1), 10(R1)
+	MOV.W	R8, R14 { SUB.W	R4, R14
+	MOV.B	#1, R7
+	CMP.W	R14, R8 { JLO	.L160
+	MOV.B	#0, R7
+.L160:
+	MOV.W	R9, R15 { SUB.W	12(R1), R15
+	MOV.B	#1, R12
+	CMP.W	R15, R9 { JLO	.L161
+	MOV.B	#0, R12
+.L161:
+	MOV.W	R15, R13 { SUB.W	R7, R13
+	MOV.B	#1, R7
+	CMP.W	R13, R15 { JLO	.L162
+	MOV.B	#0, R7
+.L162:
+	BIS.W	R7, R12
+	MOV.B	#0, R15
+	MOV.W	#0, R7 { SUB.W	R12, R7
+	MOV.B	#1, R5
+	CMP.W	#0, R12 { JNE	.L164
+	MOV.B	#0, R5
+.L164:
+	BIS.W	R5, R15
+	MOV.W	#0, R12 { SUB.W	R15, R12
+	MOV.W	R14, R15
+	SUB.W	R6, R15
+	MOV.W	R15, 8(R1)
+	MOV.B	#1, R15
+	CMP.W	8(R1), R14 { JLO	.L165
+	MOV.B	#0, R15
+.L165:
+	MOV.W	R13, R6 { SUB.W	@R1, R6
+	MOV.B	#1, R14
+	CMP.W	R6, R13 { JLO	.L166
+	MOV.B	#0, R14
+.L166:
+	MOV.W	R6, R13
+	SUB.W	R15, R13
+	MOV.W	R13, @R1
+	MOV.B	#1, R13
+	CMP.W	@R1, R6 { JLO	.L167
+	MOV.B	#0, R13
+.L167:
+	BIS.W	R13, R14
+	MOV.W	R7, R15 { SUB.W	6(R1), R15
+	MOV.B	#1, R13
+	CMP.W	R15, R7 { JLO	.L168
+	MOV.B	#0, R13
+.L168:
+	MOV.W	R15, R6
+	SUB.W	R14, R6
+	MOV.W	R6, 6(R1)
+	MOV.B	#1, R14
+	CMP.W	R6, R15 { JLO	.L169
+	MOV.B	#0, R14
+.L169:
+	BIS.W	R14, R13
+	SUB.W	10(R1), R12
+	SUB.W	R13, R12
+	MOV.W	R12, 10(R1)
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R12, R7
+	MOV.W	R13, R5
+	MOV.W	R14, R6
+	MOV.W	R15, 18(R1)
+	MOV.W	R4, R8
+	MOV.W	12(R1), R9
+	MOV.W	14(R1), R10
+	MOV.W	16(R1), R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R7, R4 { SUB.W	R12, R4
+	MOV.B	#1, R10
+	CMP.W	R4, R7 { JLO	.L170
+	MOV.B	#0, R10
+.L170:
+	MOV.W	R5, R12 { SUB.W	R13, R12
+	MOV.B	#1, R13
+	CMP.W	R12, R5 { JLO	.L171
+	MOV.B	#0, R13
+.L171:
+	MOV.W	R12, R5 { SUB.W	R10, R5
+	MOV.B	#1, R10
+	CMP.W	R5, R12 { JLO	.L172
+	MOV.B	#0, R10
+.L172:
+	BIS.W	R10, R13
+	MOV.W	R6, R10 { SUB.W	R14, R10
+	MOV.B	#1, R12
+	CMP.W	R10, R6 { JLO	.L173
+	MOV.B	#0, R12
+.L173:
+	MOV.W	R10, R6 { SUB.W	R13, R6
+	MOV.B	#1, R13
+	CMP.W	R6, R10 { JLO	.L174
+	MOV.B	#0, R13
+.L174:
+	BIS.W	R13, R12
+	MOV.W	18(R1), R7
+	SUB.W	R15, R7
+	SUB.W	R12, R7
+	MOV.W	8(R1), R8
+	MOV.W	@R1, R9
+	MOV.W	6(R1), R10
+	MOV.W	10(R1), R11
+	MOV.B	#63, R12
+	CALL	#__mspabi_srall
+	MOV.W	R4, R8
+	ADD.W	R12, R8
+	MOV.B	#1, R9
+	CMP.W	R4, R8 { JLO	.L175
+	MOV.B	#0, R9
+.L175:
+	ADD.W	R5, R13
+	MOV.B	#1, R10
+	CMP.W	R5, R13 { JLO	.L176
+	MOV.B	#0, R10
+.L176:
+	ADD.W	R13, R9
+	MOV.B	#1, R12
+	CMP.W	R13, R9 { JLO	.L177
+	MOV.B	#0, R12
+.L177:
+	BIS.W	R12, R10
+	ADD.W	R6, R14
+	MOV.B	#1, R12
+	CMP.W	R6, R14 { JLO	.L178
+	MOV.B	#0, R12
+.L178:
+	ADD.W	R14, R10
+	MOV.B	#1, R13
+	CMP.W	R14, R10 { JLO	.L179
+	MOV.B	#0, R13
+.L179:
+	BIS.W	R13, R12
+	ADD.W	R15, R7
+	ADD.W	R12, R7
+	MOV.W	R7, R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_sllll
+	BIS.W	8(R1), R12
+	MOV.W	2(R1), R6
+	MOV.W	R12, @R6
+	BIS.W	@R1, R13
+	MOV.W	R13, 2(R6)
+	MOV.W	R14, 4(R6)
+	MOV.W	R15, 6(R6)
+	MOV.W	R7, R11
+	MOV.B	#63, R12
+	CALL	#__mspabi_srlll
+	MOV.W	4(R1), R7
+	MOV.W	R12, @R7
+	MOV.W	R13, 2(R7)
+	MOV.W	R14, 4(R7)
+	MOV.W	R15, 6(R7)
+	; start of epilogue
+	ADD.W	#20, R1
+	POPM.W	#7, r10
+	RET
+	.size	w1435_subb, .-w1435_subb
+	.balign 2
+	.global	w1435_addc
+	.type	w1435_addc, @function
+w1435_addc:
+; start of function
+; attributes: 
+; framesize_regs:     14
+; framesize_locals:   20
+; framesize_outgoing: 0
+; framesize:          34
+; elim ap -> fp       16
+; elim fp -> sp       20
+; saved regs: R4 R5 R6 R7 R8 R9 R10
+	; start of prologue
+	PUSHM.W	#7, R10
+	SUB.W	#20, R1
+	; end of prologue
+	MOV.W	R12, @R1
+	MOV.W	R13, 2(R1)
+	MOV.W	36(R1), R8
+	MOV.W	38(R1), R9
+	MOV.W	40(R1), R10
+	MOV.W	42(R1), 4(R1)
+	MOV.W	44(R1), R4
+	MOV.W	46(R1), R5
+	MOV.W	48(R1), 14(R1)
+	MOV.W	50(R1), 16(R1)
+	MOV.W	54(R1), R12
+	MOV.W	56(R1), R7
+	MOV.W	58(R1), R6
+	MOV.W	R4, R15
+	ADD.W	52(R1), R15
+	MOV.B	#1, R14
+	CMP.W	R4, R15 { JLO	.L181
+	MOV.B	#0, R14
+.L181:
+	ADD.W	R5, R12
+	MOV.B	#1, R13
+	CMP.W	R5, R12 { JLO	.L182
+	MOV.B	#0, R13
+.L182:
+	ADD.W	R12, R14
+	MOV.B	#1, R11
+	CMP.W	R12, R14 { JLO	.L183
+	MOV.B	#0, R11
+.L183:
+	BIS.W	R11, R13
+	MOV.B	#0, R12
+	ADD.W	R7, R13
+	MOV.B	#1, R11
+	CMP.W	R7, R13 { JLO	.L185
+	MOV.B	#0, R11
+.L185:
+	BIS.W	R11, R12
+	ADD.W	R12, R6
+	MOV.W	R15, R12
+	ADD.W	R8, R12
+	MOV.W	R12, 8(R1)
+	MOV.B	#1, R12
+	CMP.W	R15, 8(R1) { JLO	.L186
+	MOV.B	#0, R12
+.L186:
+	MOV.W	R14, R7
+	ADD.W	R9, R7
+	MOV.B	#1, R15
+	CMP.W	R14, R7 { JLO	.L187
+	MOV.B	#0, R15
+.L187:
+	ADD.W	R7, R12
+	MOV.W	R12, 6(R1)
+	MOV.B	#1, R12
+	CMP.W	R7, 6(R1) { JLO	.L188
+	MOV.B	#0, R12
+.L188:
+	BIS.W	R12, R15
+	MOV.B	#0, R12
+	ADD.W	R13, R15
+	MOV.W	R15, 10(R1)
+	MOV.B	#1, R14
+	CMP.W	R13, R15 { JLO	.L190
+	MOV.B	#0, R14
+.L190:
+	BIS.W	R14, R12
+	ADD.W	R6, R12
+	MOV.W	R12, 12(R1)
+	MOV.W	4(R1), R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R12, R6
+	MOV.W	R13, R7
+	MOV.W	R14, 4(R1)
+	MOV.W	R15, 18(R1)
+	MOV.W	R4, R8
+	MOV.W	R5, R9
+	MOV.W	14(R1), R10
+	MOV.W	16(R1), R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R6, R5
+	ADD.W	R12, R5
+	MOV.B	#1, R12
+	CMP.W	R6, R5 { JLO	.L191
+	MOV.B	#0, R12
+.L191:
+	ADD.W	R7, R13
+	MOV.B	#1, R4
+	CMP.W	R7, R13 { JLO	.L192
+	MOV.B	#0, R4
+.L192:
+	MOV.W	R12, R6
+	ADD.W	R13, R6
+	MOV.B	#1, R12
+	CMP.W	R13, R6 { JLO	.L193
+	MOV.B	#0, R12
+.L193:
+	BIS.W	R12, R4
+	ADD.W	4(R1), R14
+	MOV.B	#1, R12
+	CMP.W	4(R1), R14 { JLO	.L194
+	MOV.B	#0, R12
+.L194:
+	ADD.W	R14, R4
+	MOV.B	#1, R13
+	CMP.W	R14, R4 { JLO	.L195
+	MOV.B	#0, R13
+.L195:
+	BIS.W	R13, R12
+	MOV.W	18(R1), R7
+	ADD.W	R15, R7
+	ADD.W	R12, R7
+	MOV.W	8(R1), R8
+	MOV.W	6(R1), R9
+	MOV.W	10(R1), R10
+	MOV.W	12(R1), R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R5, R8
+	ADD.W	R12, R8
+	MOV.B	#1, R9
+	CMP.W	R5, R8 { JLO	.L196
+	MOV.B	#0, R9
+.L196:
+	ADD.W	R6, R13
+	MOV.B	#1, R10
+	CMP.W	R6, R13 { JLO	.L197
+	MOV.B	#0, R10
+.L197:
+	ADD.W	R13, R9
+	MOV.B	#1, R12
+	CMP.W	R13, R9 { JLO	.L198
+	MOV.B	#0, R12
+.L198:
+	BIS.W	R12, R10
+	ADD.W	R4, R14
+	MOV.B	#1, R12
+	CMP.W	R4, R14 { JLO	.L199
+	MOV.B	#0, R12
+.L199:
+	ADD.W	R14, R10
+	MOV.B	#1, R13
+	CMP.W	R14, R10 { JLO	.L200
+	MOV.B	#0, R13
+.L200:
+	BIS.W	R13, R12
+	ADD.W	R15, R7
+	ADD.W	R12, R7
+	MOV.W	R7, R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_sllll
+	BIS.W	8(R1), R12
+	MOV.W	@R1, R6
+	MOV.W	R12, @R6
+	BIS.W	6(R1), R13
+	MOV.W	R13, 2(R6)
+	MOV.W	R14, 4(R6)
+	MOV.W	R15, 6(R6)
+	MOV.W	R7, R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	2(R1), R6
+	MOV.W	R12, @R6
+	MOV.W	R13, 2(R6)
+	MOV.W	R14, 4(R6)
+	MOV.W	R15, 6(R6)
+	; start of epilogue
+	ADD.W	#20, R1
+	POPM.W	#7, r10
+	RET
+	.size	w1435_addc, .-w1435_addc
+	.balign 2
+	.global	w1435_add3
+	.type	w1435_add3, @function
+w1435_add3:
+; start of function
+; attributes: 
+; framesize_regs:     14
+; framesize_locals:   28
+; framesize_outgoing: 0
+; framesize:          42
+; elim ap -> fp       16
+; elim fp -> sp       28
+; saved regs: R4 R5 R6 R7 R8 R9 R10
+	; start of prologue
+	PUSHM.W	#7, R10
+	SUB.W	#28, R1
+	; end of prologue
+	MOV.W	R12, 2(R1)
+	MOV.W	R13, 4(R1)
+	MOV.W	44(R1), 12(R1)
+	MOV.W	46(R1), 14(R1)
+	MOV.W	48(R1), 20(R1)
+	MOV.W	50(R1), 22(R1)
+	MOV.W	52(R1), R8
+	MOV.W	54(R1), R9
+	MOV.W	56(R1), R10
+	MOV.W	58(R1), R11
+	MOV.W	60(R1), R4
+	MOV.W	62(R1), R5
+	MOV.W	64(R1), @R1
+	MOV.W	66(R1), 24(R1)
+	MOV.W	R8, R14
+	ADD.W	R4, R14
+	MOV.B	#1, R12
+	CMP.W	R8, R14 { JLO	.L202
+	MOV.B	#0, R12
+.L202:
+	MOV.W	R9, R15
+	ADD.W	R5, R15
+	MOV.B	#1, R13
+	CMP.W	R9, R15 { JLO	.L203
+	MOV.B	#0, R13
+.L203:
+	ADD.W	R15, R12
+	MOV.B	#1, R7
+	CMP.W	R15, R12 { JLO	.L204
+	MOV.B	#0, R7
+.L204:
+	BIS.W	R7, R13
+	MOV.W	12(R1), R7
+	ADD.W	R14, R7
+	MOV.W	R7, 8(R1)
+	MOV.B	#1, R7
+	CMP.W	R14, 8(R1) { JLO	.L207
+	MOV.B	#0, R7
+.L207:
+	MOV.W	14(R1), R15
+	ADD.W	R12, R15
+	MOV.B	#1, R14
+	CMP.W	R12, R15 { JLO	.L208
+	MOV.B	#0, R14
+.L208:
+	ADD.W	R15, R7
+	MOV.W	R7, 6(R1)
+	MOV.B	#1, R12
+	CMP.W	R15, R7 { JLO	.L209
+	MOV.B	#0, R12
+.L209:
+	BIS.W	R12, R14
+	ADD.W	R13, R14
+	MOV.W	R14, 10(R1)
+	MOV.B	#1, R12
+	CMP.W	R13, R14 { JLO	.L211
+	MOV.B	#0, R12
+.L211:
+	BIS.W	#0, R12
+	MOV.W	R12, 18(R1)
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R12, R6
+	MOV.W	R13, R7
+	MOV.W	R14, 16(R1)
+	MOV.W	R15, 26(R1)
+	MOV.W	R4, R8
+	MOV.W	R5, R9
+	MOV.W	@R1, R10
+	MOV.W	24(R1), R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	ADD.W	R6, R12
+	MOV.W	R12, @R1
+	MOV.B	#1, R5
+	CMP.W	R6, R12 { JLO	.L212
+	MOV.B	#0, R5
+.L212:
+	ADD.W	R7, R13
+	MOV.B	#1, R10
+	CMP.W	R7, R13 { JLO	.L213
+	MOV.B	#0, R10
+.L213:
+	ADD.W	R13, R5
+	MOV.B	#1, R12
+	CMP.W	R13, R5 { JLO	.L214
+	MOV.B	#0, R12
+.L214:
+	BIS.W	R12, R10
+	ADD.W	16(R1), R14
+	MOV.B	#1, R12
+	CMP.W	16(R1), R14 { JLO	.L215
+	MOV.B	#0, R12
+.L215:
+	MOV.W	R10, R7
+	ADD.W	R14, R7
+	MOV.B	#1, R13
+	CMP.W	R14, R7 { JLO	.L216
+	MOV.B	#0, R13
+.L216:
+	BIS.W	R13, R12
+	MOV.W	26(R1), R6
+	ADD.W	R15, R6
+	ADD.W	R12, R6
+	MOV.W	12(R1), R8
+	MOV.W	14(R1), R9
+	MOV.W	20(R1), R10
+	MOV.W	22(R1), R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	@R1, R4
+	ADD.W	R12, R4
+	MOV.B	#1, R12
+	CMP.W	@R1, R4 { JLO	.L217
+	MOV.B	#0, R12
+.L217:
+	ADD.W	R5, R13
+	MOV.B	#1, R10
+	CMP.W	R5, R13 { JLO	.L218
+	MOV.B	#0, R10
+.L218:
+	MOV.W	R12, R5
+	ADD.W	R13, R5
+	MOV.B	#1, R12
+	CMP.W	R13, R5 { JLO	.L219
+	MOV.B	#0, R12
+.L219:
+	BIS.W	R12, R10
+	ADD.W	R7, R14
+	MOV.B	#1, R12
+	CMP.W	R7, R14 { JLO	.L220
+	MOV.B	#0, R12
+.L220:
+	MOV.W	R10, R7
+	ADD.W	R14, R7
+	MOV.B	#1, R13
+	CMP.W	R14, R7 { JLO	.L221
+	MOV.B	#0, R13
+.L221:
+	BIS.W	R13, R12
+	ADD.W	R15, R6
+	ADD.W	R12, R6
+	MOV.W	8(R1), R8
+	MOV.W	6(R1), R9
+	MOV.W	10(R1), R10
+	MOV.W	18(R1), R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R4, R8
+	ADD.W	R12, R8
+	MOV.B	#1, R9
+	CMP.W	R4, R8 { JLO	.L222
+	MOV.B	#0, R9
+.L222:
+	ADD.W	R5, R13
+	MOV.B	#1, R10
+	CMP.W	R5, R13 { JLO	.L223
+	MOV.B	#0, R10
+.L223:
+	ADD.W	R13, R9
+	MOV.B	#1, R12
+	CMP.W	R13, R9 { JLO	.L224
+	MOV.B	#0, R12
+.L224:
+	BIS.W	R12, R10
+	ADD.W	R7, R14
+	MOV.B	#1, R12
+	CMP.W	R7, R14 { JLO	.L225
+	MOV.B	#0, R12
+.L225:
+	ADD.W	R14, R10
+	MOV.B	#1, R13
+	CMP.W	R14, R10 { JLO	.L226
+	MOV.B	#0, R13
+.L226:
+	BIS.W	R13, R12
+	ADD.W	R15, R6
+	ADD.W	R12, R6
+	MOV.W	R6, R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_sllll
+	BIS.W	8(R1), R12
+	MOV.W	2(R1), R7
+	MOV.W	R12, @R7
+	BIS.W	6(R1), R13
+	MOV.W	R13, 2(R7)
+	MOV.W	R14, 4(R7)
+	MOV.W	R15, 6(R7)
+	MOV.W	R6, R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	4(R1), R7
+	MOV.W	R12, @R7
+	MOV.W	R13, 2(R7)
+	MOV.W	R14, 4(R7)
+	MOV.W	R15, 6(R7)
+	; start of epilogue
+	ADD.W	#28, R1
+	POPM.W	#7, r10
+	RET
+	.size	w1435_add3, .-w1435_add3
+	.balign 2
+	.global	w1435_is_zero
+	.type	w1435_is_zero, @function
+w1435_is_zero:
+; start of function
+; attributes: 
+; framesize_regs:     10
+; framesize_locals:   0
+; framesize_outgoing: 0
+; framesize:          10
+; elim ap -> fp       12
+; elim fp -> sp       0
+; saved regs: R6 R7 R8 R9 R10
+	; start of prologue
+	PUSHM.W	#5, R10
+	; end of prologue
+	MOV.W	R12, R6
+	ADD.W	#72, R6
+	MOV.B	#0, R8
+	MOV.B	#0, R9
+	MOV.B	#0, R10
+	MOV.B	#0, R11
+.L228:
+	MOV.W	@R12, R7
+	MOV.W	2(R12), R15
+	MOV.W	4(R12), R14
+	MOV.W	6(R12), R13
+	ADD.W	#8, R12
+	BIS.W	R7, R8
+	BIS.W	R15, R9
+	BIS.W	R14, R10
+	BIS.W	R13, R11
+	CMP.W	R12, R6 { JNE	.L228
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	BIS.W	R12, R8
+	BIS.W	R13, R9
+	BIS.W	R8, R9
+	MOV.W	R9, R12
+	ADD.W	#-1, R12
+	BIC.W	R9, R12
+	RPT	#15 { RRUX.W	R12
+	; start of epilogue
+	POPM.W	#5, r10
+	RET
+	.size	w1435_is_zero, .-w1435_is_zero
+	.balign 2
+	.global	w1435_is_one
+	.type	w1435_is_one, @function
+w1435_is_one:
+; start of function
+; attributes: 
+; framesize_regs:     10
+; framesize_locals:   0
+; framesize_outgoing: 0
+; framesize:          10
+; elim ap -> fp       12
+; elim fp -> sp       0
+; saved regs: R6 R7 R8 R9 R10
+	; start of prologue
+	PUSHM.W	#5, R10
+	; end of prologue
+	MOV.W	@R12, R14
+	XOR.W	#1, R14
+	MOV.W	2(R12), R6
+	MOV.W	4(R12), R7
+	MOV.W	6(R12), R15
+	MOV.W	R12, R13
+	ADD.W	#8, R13
+	ADD.W	#72, R12
+.L231:
+	MOV.W	@R13, R8
+	MOV.W	2(R13), R9
+	MOV.W	4(R13), R10
+	MOV.W	6(R13), R11
+	ADD.W	#8, R13
+	BIS.W	R14, R8
+	BIS.W	R6, R9
+	BIS.W	R7, R10
+	BIS.W	R15, R11
+	MOV.W	R8, R14
+	MOV.W	R9, R6
+	MOV.W	R10, R7
+	MOV.W	R11, R15
+	CMP.W	R12, R13 { JNE	.L231
+	MOV.W	#0, R7 { SUB.W	R8, R7
+	MOV.B	#1, R15
+	CMP.W	#0, R8 { JNE	.L232
+	MOV.B	#0, R15
+.L232:
+	MOV.W	#0, R13 { SUB.W	R9, R13
+	MOV.B	#1, R12
+	CMP.W	#0, R9 { JNE	.L233
+	MOV.B	#0, R12
+.L233:
+	MOV.W	R13, R14 { SUB.W	R15, R14
+	MOV.B	#1, R15
+	CMP.W	R14, R13 { JLO	.L234
+	MOV.B	#0, R15
+.L234:
+	BIS.W	R15, R12
+	MOV.W	#0, R6 { SUB.W	R10, R6
+	MOV.B	#1, R15
+	CMP.W	#0, R10 { JNE	.L235
+	MOV.B	#0, R15
+.L235:
+	MOV.W	R6, R13 { SUB.W	R12, R13
+	MOV.B	#1, R12
+	CMP.W	R13, R6 { JLO	.L236
+	MOV.B	#0, R12
+.L236:
+	BIS.W	R12, R15
+	MOV.W	#0, R12 { SUB.W	R11, R12
+	SUB.W	R15, R12
+	BIS.W	R7, R8
+	BIS.W	R14, R9
+	BIS.W	R13, R10
+	BIS.W	R12, R11
+	INV.W	R8
+	INV.W	R9
+	INV.W	R10
+	INV.W	R11
+	MOV.B	#63, R12
+	CALL	#__mspabi_srlll
+	; start of epilogue
+	POPM.W	#5, r10
+	RET
+	.size	w1435_is_one, .-w1435_is_one
+	.balign 2
+	.global	w1435_is_even
+	.type	w1435_is_even, @function
+w1435_is_even:
+; start of function
+; attributes: 
+; framesize_regs:     0
+; framesize_locals:   0
+; framesize_outgoing: 0
+; framesize:          0
+; elim ap -> fp       2
+; elim fp -> sp       0
+; saved regs:(none)
+	; start of prologue
+	; end of prologue
+	MOV.B	#1, R13
+	BIC.W	@R12, R13
+	MOV.W	R13, R12
+	; start of epilogue
+	RET
+	.size	w1435_is_even, .-w1435_is_even
+	.balign 2
+	.global	w1435_is_high
+	.type	w1435_is_high, @function
+w1435_is_high:
+; start of function
+; attributes: 
+; framesize_regs:     14
+; framesize_locals:   24
+; framesize_outgoing: 0
+; framesize:          38
+; elim ap -> fp       16
+; elim fp -> sp       24
+; saved regs: R4 R5 R6 R7 R8 R9 R10
+	; start of prologue
+	PUSHM.W	#7, R10
+	SUB.W	#24, R1
+	; end of prologue
+	MOV.W	#p521_sc_half_n+8, R7
+	MOV.W	#12804, R8
+	MOV.W	#18588, R9
+	MOV.W	#-9329, 4(R1)
+	MOV.W	#23991, 6(R1)
+	MOV.B	#0, R10
+	MOV.B	#0, R13
+	MOV.B	#0, R14
+	MOV.B	#0, R15
+	MOV.B	#1, R4
+	MOV.B	#0, R5
+	MOV.W	R7, @R1
+	MOV.W	R12, 2(R1)
+	MOV.W	R8, R7
+	MOV.W	R9, R6
+	BR	#.L261
+.L262:
+	MOV.W	@R1, R12
+	MOV.W	@R12, R7
+	MOV.W	2(R12), R6
+	MOV.W	4(R12), 4(R1)
+	MOV.W	6(R12), 6(R1)
+	ADD.W	#8, R12
+	MOV.W	R12, @R1
+.L261:
+	MOV.W	2(R1), R9
+	MOV.W	@R9, 8(R1)
+	MOV.W	2(R9), 10(R1)
+	MOV.W	4(R9), 18(R1)
+	MOV.W	6(R9), 20(R1)
+	ADD.W	#8, R9
+	MOV.W	R9, 2(R1)
+	MOV.W	R7, R9 { SUB.W	R10, R9
+	MOV.W	R4, R8
+	CMP.W	R9, R7 { JLO	.L240
+	MOV.W	R5, R8
+.L240:
+	MOV.W	R6, R12 { SUB.W	R13, R12
+	MOV.B	#1, R13
+	CMP.W	R12, R6 { JLO	.L241
+	MOV.B	#0, R13
+.L241:
+	MOV.W	R12, R10 { SUB.W	R8, R10
+	MOV.W	R4, R8
+	CMP.W	R10, R12 { JLO	.L242
+	MOV.W	R5, R8
+.L242:
+	BIS.W	R8, R13
+	MOV.W	#0, R8 { SUB.W	R14, R8
+	MOV.B	#1, R12
+	CMP.W	#0, R14 { JNE	.L243
+	MOV.B	#0, R12
+.L243:
+	MOV.W	R8, R14 { SUB.W	R13, R14
+	MOV.W	R4, R13
+	CMP.W	R14, R8 { JLO	.L244
+	MOV.W	R5, R13
+.L244:
+	BIS.W	R13, R12
+	MOV.W	#0, R13 { SUB.W	R15, R13
+	SUB.W	R12, R13
+	MOV.W	R9, R8 { SUB.W	8(R1), R8
+	MOV.W	R4, R15
+	CMP.W	R8, R9 { JLO	.L245
+	MOV.W	R5, R15
+.L245:
+	MOV.W	R10, R11 { SUB.W	10(R1), R11
+	MOV.B	#1, R12
+	CMP.W	R11, R10 { JLO	.L246
+	MOV.B	#0, R12
+.L246:
+	MOV.W	R11, R9 { SUB.W	R15, R9
+	MOV.W	R4, R15
+	CMP.W	R9, R11 { JLO	.L247
+	MOV.W	R5, R15
+.L247:
+	BIS.W	R15, R12
+	MOV.B	#0, R11
+	MOV.W	R14, R10 { SUB.W	R12, R10
+	MOV.W	R4, R12
+	CMP.W	R10, R14 { JLO	.L249
+	MOV.W	R5, R12
+.L249:
+	BIS.W	R12, R11
+	SUB.W	R11, R13
+	MOV.W	R13, R11
+	MOV.B	#63, R12
+	CALL	#__mspabi_srall
+	MOV.W	R12, 12(R1)
+	MOV.W	R13, 14(R1)
+	MOV.W	R14, 16(R1)
+	MOV.W	R15, 22(R1)
+	MOV.W	R7, R8
+	MOV.W	R6, R9
+	MOV.W	4(R1), R10
+	MOV.W	6(R1), R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R12, R6
+	MOV.W	R13, R7
+	MOV.W	R14, 4(R1)
+	MOV.W	R15, 6(R1)
+	MOV.W	8(R1), R8
+	MOV.W	10(R1), R9
+	MOV.W	18(R1), R10
+	MOV.W	20(R1), R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R6, R8 { SUB.W	R12, R8
+	MOV.W	R4, R9
+	CMP.W	R8, R6 { JLO	.L250
+	MOV.W	R5, R9
+.L250:
+	MOV.W	R7, R12 { SUB.W	R13, R12
+	MOV.B	#1, R10
+	CMP.W	R12, R7 { JLO	.L251
+	MOV.B	#0, R10
+.L251:
+	MOV.W	R12, R13 { SUB.W	R9, R13
+	MOV.W	R4, R9
+	CMP.W	R13, R12 { JLO	.L252
+	MOV.W	R5, R9
+.L252:
+	BIS.W	R9, R10
+	MOV.W	4(R1), R9
+	SUB.W	R14, R9
+	MOV.B	#1, R14
+	CMP.W	R9, 4(R1) { JLO	.L253
+	MOV.B	#0, R14
+.L253:
+	MOV.W	R9, R12 { SUB.W	R10, R12
+	MOV.W	R4, R10
+	CMP.W	R12, R9 { JLO	.L254
+	MOV.W	R5, R10
+.L254:
+	BIS.W	R10, R14
+	MOV.W	6(R1), R11
+	SUB.W	R15, R11
+	SUB.W	R14, R11
+	ADD.W	12(R1), R8
+	MOV.W	R4, R9
+	CMP.W	12(R1), R8 { JLO	.L255
+	MOV.W	R5, R9
+.L255:
+	ADD.W	14(R1), R13
+	MOV.B	#1, R10
+	CMP.W	14(R1), R13 { JLO	.L256
+	MOV.B	#0, R10
+.L256:
+	ADD.W	R13, R9
+	MOV.W	R4, R14
+	CMP.W	R13, R9 { JLO	.L257
+	MOV.W	R5, R14
+.L257:
+	BIS.W	R14, R10
+	ADD.W	16(R1), R12
+	MOV.B	#1, R13
+	CMP.W	16(R1), R12 { JLO	.L258
+	MOV.B	#0, R13
+.L258:
+	ADD.W	R12, R10
+	MOV.W	R4, R14
+	CMP.W	R12, R10 { JLO	.L259
+	MOV.W	R5, R14
+.L259:
+	BIS.W	R14, R13
+	ADD.W	22(R1), R11
+	ADD.W	R13, R11
+	MOV.B	#63, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R12, R10
+	MOV.W	#p521_sc_half_n+72, R9
+	CMP.W	@R1, R9 { JNE	.L262
+	; start of epilogue
+	ADD.W	#24, R1
+	POPM.W	#7, r10
+	RET
+	.size	w1435_is_high, .-w1435_is_high
+	.balign 2
+	.global	w1435_eq
+	.type	w1435_eq, @function
+w1435_eq:
+; start of function
+; attributes: 
+; framesize_regs:     14
+; framesize_locals:   6
+; framesize_outgoing: 0
+; framesize:          20
+; elim ap -> fp       16
+; elim fp -> sp       6
+; saved regs: R4 R5 R6 R7 R8 R9 R10
+	; start of prologue
+	PUSHM.W	#7, R10
+	SUB.W	#6, R1
+	; end of prologue
+	MOV.W	R12, R14
+	ADD.W	#72, R14
+	MOV.W	R14, 4(R1)
+	MOV.B	#0, R14
+	MOV.B	#0, R15
+	MOV.B	#0, R6
+	MOV.B	#0, R7
+.L264:
+	MOV.W	@R12, R8
+	MOV.W	2(R12), R9
+	MOV.W	4(R12), @R1
+	MOV.W	6(R12), 2(R1)
+	ADD.W	#8, R12
+	MOV.W	@R13, R4
+	MOV.W	2(R13), R5
+	MOV.W	4(R13), R10
+	MOV.W	6(R13), R11
+	ADD.W	#8, R13
+	XOR.W	R4, R8
+	XOR.W	R5, R9
+	XOR.W	@R1, R10
+	XOR.W	2(R1), R11
+	BIS.W	R14, R8
+	BIS.W	R15, R9
+	BIS.W	R6, R10
+	BIS.W	R7, R11
+	MOV.W	R8, R14
+	MOV.W	R9, R15
+	MOV.W	R10, R6
+	MOV.W	R11, R7
+	CMP.W	4(R1), R12 { JNE	.L264
+	MOV.W	#0, R4 { SUB.W	R8, R4
+	MOV.B	#1, R15
+	CMP.W	#0, R8 { JNE	.L265
+	MOV.B	#0, R15
+.L265:
+	MOV.W	#0, R12 { SUB.W	R9, R12
+	MOV.B	#1, R13
+	CMP.W	#0, R9 { JNE	.L266
+	MOV.B	#0, R13
+.L266:
+	MOV.W	R12, R5 { SUB.W	R15, R5
+	MOV.B	#1, R14
+	CMP.W	R5, R12 { JLO	.L267
+	MOV.B	#0, R14
+.L267:
+	BIS.W	R14, R13
+	MOV.W	#0, R14 { SUB.W	R10, R14
+	MOV.B	#1, R12
+	CMP.W	#0, R10 { JNE	.L268
+	MOV.B	#0, R12
+.L268:
+	MOV.W	R14, R6 { SUB.W	R13, R6
+	MOV.B	#1, R13
+	CMP.W	R6, R14 { JLO	.L269
+	MOV.B	#0, R13
+.L269:
+	BIS.W	R13, R12
+	MOV.W	#0, R7 { SUB.W	R11, R7
+	SUB.W	R12, R7
+	BIS.W	R4, R8
+	BIS.W	R5, R9
+	BIS.W	R6, R10
+	BIS.W	R7, R11
+	INV.W	R8
+	INV.W	R9
+	INV.W	R10
+	INV.W	R11
+	MOV.B	#63, R12
+	CALL	#__mspabi_srlll
+	; start of epilogue
+	ADD.W	#6, R1
+	POPM.W	#7, r10
+	RET
+	.size	w1435_eq, .-w1435_eq
+	.balign 2
+	.global	w1435_cond_negate
+	.type	w1435_cond_negate, @function
+w1435_cond_negate:
+; start of function
+; attributes: 
+; framesize_regs:     14
+; framesize_locals:   92
+; framesize_outgoing: 0
+; framesize:          106
+; elim ap -> fp       16
+; elim fp -> sp       92
+; saved regs: R4 R5 R6 R7 R8 R9 R10
+	; start of prologue
+	PUSHM.W	#7, R10
+	SUB.W	#92, R1
+	; end of prologue
+	MOV.W	R12, R10
+	MOV.W	R13, 16(R1)
+	MOV.W	R1, R12
+	ADD.W	#20, R12
+	MOV.W	R12, @R1
+	MOV.W	R10, R13
+	CALL	#p521_scalar_negate
+	MOV.W	16(R1), 18(R1)
+	MOV.W	18(R1), R13
+	MOV.W	R13, R14
+	RPT	#15 { RRAX.W	R14
+	MOV.W	R13, R12
+	ADD.W	#-1, R12
+	MOV.W	R12, 12(R1)
+	MOV.B	#1, R15
+	CMP.W	#0, R13 { JNE	.L272
+	MOV.B	#0, R15
+.L272:
+	MOV.W	R14, R12
+	ADD.W	#-1, R12
+	MOV.B	#1, R9
+	CMP.W	#0, R14 { JNE	.L273
+	MOV.B	#0, R9
+.L273:
+	ADD.W	R12, R15
+	MOV.W	R15, 2(R1)
+	MOV.B	#1, R15
+	CMP.W	R12, 2(R1) { JLO	.L274
+	MOV.B	#0, R15
+.L274:
+	BIS.W	R15, R9
+	MOV.B	#1, R15
+	CMP.W	R14, R12 { JLO	.L275
+	MOV.B	#0, R15
+.L275:
+	ADD.W	R12, R9
+	MOV.W	R9, 4(R1)
+	MOV.B	#1, R9
+	CMP.W	R12, 4(R1) { JLO	.L276
+	MOV.B	#0, R9
+.L276:
+	BIS.W	R9, R15
+	ADD.W	R12, R15
+	MOV.W	R15, 10(R1)
+	MOV.B	#0, R12
+	SUB.W	R13, R12
+	MOV.W	R12, 14(R1)
+	MOV.B	#1, R12
+	CMP.W	#0, R13 { JNE	.L277
+	MOV.B	#0, R12
+.L277:
+	MOV.W	#0, R5 { SUB.W	R14, R5
+	MOV.B	#1, R13
+	CMP.W	#0, R14 { JNE	.L278
+	MOV.B	#0, R13
+.L278:
+	MOV.W	R5, R14
+	SUB.W	R12, R14
+	MOV.W	R14, 6(R1)
+	MOV.B	#1, R12
+	CMP.W	R14, R5 { JLO	.L279
+	MOV.B	#0, R12
+.L279:
+	BIS.W	R12, R13
+	MOV.B	#1, R12
+	CMP.W	#0, R5 { JNE	.L280
+	MOV.B	#0, R12
+.L280:
+	MOV.W	R5, R14
+	SUB.W	R13, R14
+	MOV.W	R14, 8(R1)
+	MOV.B	#1, R13
+	CMP.W	R14, R5 { JLO	.L281
+	MOV.B	#0, R13
+.L281:
+	BIS.W	R13, R12
+	SUB.W	R12, R5
+	MOV.W	R10, R12
+	MOV.W	R1, R13
+	ADD.W	#20, R13
+	MOV.W	R1, R4
+	ADD.W	#92, R4
+.L282:
+	MOV.W	@R12, R11
+	MOV.W	2(R12), R7
+	MOV.W	4(R12), R9
+	MOV.W	6(R12), R15
+	ADD.W	#8, R12
+	MOV.W	@R13, R6
+	MOV.W	2(R13), R8
+	MOV.W	4(R13), R10
+	MOV.W	6(R13), R14
+	ADD.W	#8, R13
+	AND.W	12(R1), R11
+	AND.W	2(R1), R7
+	AND.W	4(R1), R9
+	AND.W	10(R1), R15
+	AND.W	14(R1), R6
+	AND.W	6(R1), R8
+	AND.W	8(R1), R10
+	AND.W	R5, R14
+	BIS.W	R6, R11
+	MOV.W	R11, -8(R12)
+	BIS.W	R8, R7
+	MOV.W	R7, -6(R12)
+	BIS.W	R10, R9
+	MOV.W	R9, -4(R12)
+	BIS.W	R14, R15
+	MOV.W	R15, -2(R12)
+	CMP.W	R4, R13 { JNE	.L282
+	MOV.B	#72, R14
+	MOV.B	#0, R13
+	MOV.W	R1, R12
+	ADD.W	#20, R12
+	CALL	#memset
+	MOV.W	@R1, R12
+	CMP.W	#0, 16(R1) { JEQ	.L284
+	MOV.W	#-1, R12
+	; start of epilogue
+	ADD.W	#92, R1
+	POPM.W	#7, r10
+	RET
+.L284:
+	MOV.B	#1, R12
+	; start of epilogue
+	ADD.W	#92, R1
+	POPM.W	#7, r10
+	RET
+	.size	w1435_cond_negate, .-w1435_cond_negate
+	.balign 2
+	.global	w1435_negate
+	.type	w1435_negate, @function
+w1435_negate:
+; start of function
+; attributes: 
+; framesize_regs:     0
+; framesize_locals:   0
+; framesize_outgoing: 0
+; framesize:          0
+; elim ap -> fp       2
+; elim fp -> sp       0
+; saved regs:(none)
+	; start of prologue
+	; end of prologue
+	CALL	#p521_scalar_negate
+	; start of epilogue
+	RET
+	.size	w1435_negate, .-w1435_negate
+	.balign 2
+	.global	w1435_cmov
+	.type	w1435_cmov, @function
+w1435_cmov:
+; start of function
+; attributes: 
+; framesize_regs:     14
+; framesize_locals:   16
+; framesize_outgoing: 0
+; framesize:          30
+; elim ap -> fp       16
+; elim fp -> sp       16
+; saved regs: R4 R5 R6 R7 R8 R9 R10
+	; start of prologue
+	PUSHM.W	#7, R10
+	SUB.W	#16, R1
+	; end of prologue
+	MOV.W	R14, 14(R1)
+	MOV.W	14(R1), R10
+	MOV.W	R10, R15
+	RPT	#15 { RRAX.W	R15
+	MOV.W	R10, R14
+	ADD.W	#-1, R14
+	MOV.W	R14, 10(R1)
+	MOV.B	#1, R9
+	CMP.W	#0, R10 { JNE	.L288
+	MOV.B	#0, R9
+.L288:
+	MOV.W	R15, R14
+	ADD.W	#-1, R14
+	MOV.B	#1, R8
+	CMP.W	#0, R15 { JNE	.L289
+	MOV.B	#0, R8
+.L289:
+	ADD.W	R14, R9
+	MOV.W	R9, @R1
+	MOV.B	#1, R9
+	CMP.W	R14, @R1 { JLO	.L290
+	MOV.B	#0, R9
+.L290:
+	BIS.W	R9, R8
+	MOV.B	#1, R9
+	CMP.W	R15, R14 { JLO	.L291
+	MOV.B	#0, R9
+.L291:
+	ADD.W	R14, R8
+	MOV.W	R8, 2(R1)
+	MOV.B	#1, R8
+	CMP.W	R14, 2(R1) { JLO	.L292
+	MOV.B	#0, R8
+.L292:
+	BIS.W	R8, R9
+	ADD.W	R14, R9
+	MOV.W	R9, 6(R1)
+	MOV.B	#0, R14
+	SUB.W	R10, R14
+	MOV.W	R14, 12(R1)
+	MOV.B	#1, R9
+	CMP.W	#0, R10 { JNE	.L293
+	MOV.B	#0, R9
+.L293:
+	MOV.W	#0, R14 { SUB.W	R15, R14
+	MOV.B	#1, R10
+	CMP.W	#0, R15 { JNE	.L294
+	MOV.B	#0, R10
+.L294:
+	MOV.W	R14, R5 { SUB.W	R9, R5
+	MOV.B	#1, R15
+	CMP.W	R5, R14 { JLO	.L295
+	MOV.B	#0, R15
+.L295:
+	BIS.W	R15, R10
+	MOV.B	#1, R15
+	CMP.W	#0, R14 { JNE	.L296
+	MOV.B	#0, R15
+.L296:
+	MOV.W	R14, R4 { SUB.W	R10, R4
+	MOV.B	#1, R10
+	CMP.W	R4, R14 { JLO	.L297
+	MOV.B	#0, R10
+.L297:
+	BIS.W	R10, R15
+	SUB.W	R15, R14
+	MOV.W	R14, 8(R1)
+	MOV.W	R12, R14
+	ADD.W	#72, R14
+	MOV.W	R14, 4(R1)
+.L298:
+	MOV.W	@R12, R11
+	MOV.W	2(R12), R7
+	MOV.W	4(R12), R9
+	MOV.W	6(R12), R15
+	ADD.W	#8, R12
+	MOV.W	@R13, R6
+	MOV.W	2(R13), R8
+	MOV.W	4(R13), R10
+	MOV.W	6(R13), R14
+	ADD.W	#8, R13
+	AND.W	10(R1), R11
+	AND.W	@R1, R7
+	AND.W	2(R1), R9
+	AND.W	6(R1), R15
+	AND.W	12(R1), R6
+	AND.W	R5, R8
+	AND.W	R4, R10
+	AND.W	8(R1), R14
+	BIS.W	R6, R11
+	MOV.W	R11, -8(R12)
+	BIS.W	R8, R7
+	MOV.W	R7, -6(R12)
+	BIS.W	R10, R9
+	MOV.W	R9, -4(R12)
+	BIS.W	R14, R15
+	MOV.W	R15, -2(R12)
+	CMP.W	4(R1), R12 { JNE	.L298
+	; start of epilogue
+	ADD.W	#16, R1
+	POPM.W	#7, r10
+	RET
+	.size	w1435_cmov, .-w1435_cmov
+	.balign 2
+	.global	w1435_set_b66
+	.type	w1435_set_b66, @function
+w1435_set_b66:
+; start of function
+; attributes: 
+; framesize_regs:     0
+; framesize_locals:   0
+; framesize_outgoing: 0
+; framesize:          0
+; elim ap -> fp       2
+; elim fp -> sp       0
+; saved regs:(none)
+	; start of prologue
+	; end of prologue
+	CALL	#p521_scalar_set_b66
+	; start of epilogue
+	RET
+	.size	w1435_set_b66, .-w1435_set_b66
+	.balign 2
+	.global	w1435_set_b66_sk
+	.type	w1435_set_b66_sk, @function
+w1435_set_b66_sk:
+; start of function
+; attributes: 
+; framesize_regs:     14
+; framesize_locals:   18
+; framesize_outgoing: 0
+; framesize:          32
+; elim ap -> fp       16
+; elim fp -> sp       18
+; saved regs: R4 R5 R6 R7 R8 R9 R10
+	; start of prologue
+	PUSHM.W	#7, R10
+	SUB.W	#18, R1
+	; end of prologue
+	MOV.W	R12, R7
+	MOV.W	#0, 14(R1)
+	MOV.W	R1, R14
+	ADD.W	#14, R14
+	CALL	#p521_scalar_set_b66
+	MOV.W	14(R1), R6
+	ADD.W	#-1, R6
+	BIC.W	14(R1), R6
+	RPT	#15 { RRUX.W	R6
+	MOV.W	R7, R4
+	ADD.W	#72, R4
+	MOV.W	R7, R12
+	MOV.B	#0, R8
+	MOV.B	#0, R9
+	MOV.B	#0, R10
+	MOV.B	#0, R11
+.L302:
+	MOV.W	@R12, R5
+	MOV.W	2(R12), R15
+	MOV.W	4(R12), R14
+	MOV.W	6(R12), R13
+	ADD.W	#8, R12
+	BIS.W	R5, R8
+	BIS.W	R15, R9
+	BIS.W	R14, R10
+	BIS.W	R13, R11
+	CMP.W	R12, R4 { JNE	.L302
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	BIS.W	R8, R12
+	BIS.W	R13, R9
+	BIS.W	R12, R9
+	MOV.W	#0, R12 { SUB.W	R9, R12
+	BIS.W	R9, R12
+	RPT	#15 { RRUX.W	R12
+	MOV.B	R12, R13
+	AND.B	R6, R13
+	AND.W	R6, R12
+	MOV.W	R12, 12(R1)
+	MOV.B	R13, R12
+	XOR.B	#1, R12
+	MOV.W	R12, R13
+	AND.B	#1, R13
+	MOV.W	R13, 16(R1)
+	MOV.W	16(R1), R14
+	MOV.W	R14, R13
+	RPT	#15 { RRAX.W	R13
+	MOV.W	R14, R12
+	ADD.W	#-1, R12
+	MOV.W	R12, 8(R1)
+	MOV.B	#1, R15
+	CMP.W	#0, R14 { JNE	.L303
+	MOV.B	#0, R15
+.L303:
+	MOV.W	R13, R12
+	ADD.W	#-1, R12
+	MOV.B	#1, R10
+	CMP.W	#0, R13 { JNE	.L304
+	MOV.B	#0, R10
+.L304:
+	ADD.W	R12, R15
+	MOV.W	R15, @R1
+	MOV.B	#1, R15
+	CMP.W	R12, @R1 { JLO	.L305
+	MOV.B	#0, R15
+.L305:
+	BIS.W	R15, R10
+	MOV.B	#1, R15
+	CMP.W	R13, R12 { JLO	.L306
+	MOV.B	#0, R15
+.L306:
+	ADD.W	R12, R10
+	MOV.W	R10, 2(R1)
+	MOV.B	#1, R10
+	CMP.W	R12, 2(R1) { JLO	.L307
+	MOV.B	#0, R10
+.L307:
+	BIS.W	R10, R15
+	ADD.W	R12, R15
+	MOV.W	R15, 4(R1)
+	MOV.B	#0, R12
+	SUB.W	R14, R12
+	MOV.W	R12, 10(R1)
+	MOV.B	#1, R15
+	CMP.W	#0, R14 { JNE	.L308
+	MOV.B	#0, R15
+.L308:
+	MOV.W	#0, R12 { SUB.W	R13, R12
+	MOV.B	#1, R14
+	CMP.W	#0, R13 { JNE	.L309
+	MOV.B	#0, R14
+.L309:
+	MOV.W	R12, R5 { SUB.W	R15, R5
+	MOV.B	#1, R13
+	CMP.W	R5, R12 { JLO	.L310
+	MOV.B	#0, R13
+.L310:
+	BIS.W	R13, R14
+	MOV.B	#1, R13
+	CMP.W	#0, R12 { JNE	.L311
+	MOV.B	#0, R13
+.L311:
+	MOV.W	R12, R4 { SUB.W	R14, R4
+	MOV.B	#1, R14
+	CMP.W	R4, R12 { JLO	.L312
+	MOV.B	#0, R14
+.L312:
+	BIS.W	R14, R13
+	SUB.W	R13, R12
+	MOV.W	R12, 6(R1)
+	MOV.W	#p521_scalar_zero+8, R12
+	MOV.B	#0, R11
+	MOV.B	#0, R15
+	MOV.B	#0, R14
+	MOV.B	#0, R13
+	BR	#.L314
+.L316:
+	MOV.W	@R12, R11
+	MOV.W	2(R12), R15
+	MOV.W	4(R12), R14
+	MOV.W	6(R12), R13
+	ADD.W	#8, R12
+.L314:
+	MOV.W	@R7, R6
+	MOV.W	2(R7), R8
+	MOV.W	4(R7), R9
+	MOV.W	6(R7), R10
+	ADD.W	#8, R7
+	AND.W	8(R1), R6
+	AND.W	@R1, R8
+	AND.W	2(R1), R9
+	AND.W	4(R1), R10
+	AND.W	10(R1), R11
+	AND.W	R5, R15
+	AND.W	R4, R14
+	AND.W	6(R1), R13
+	BIS.W	R11, R6
+	MOV.W	R6, -8(R7)
+	BIS.W	R15, R8
+	MOV.W	R8, -6(R7)
+	BIS.W	R14, R9
+	MOV.W	R9, -4(R7)
+	BIS.W	R13, R10
+	MOV.W	R10, -2(R7)
+	MOV.W	#p521_scalar_zero+72, R13
+	CMP.W	R12, R13 { JNE	.L316
+	MOV.W	12(R1), R12
+	; start of epilogue
+	ADD.W	#18, R1
+	POPM.W	#7, r10
+	RET
+	.size	w1435_set_b66_sk, .-w1435_set_b66_sk
+	.balign 2
+	.global	w1435_sc_add
+	.type	w1435_sc_add, @function
+w1435_sc_add:
+; start of function
+; attributes: 
+; framesize_regs:     14
+; framesize_locals:   102
+; framesize_outgoing: 0
+; framesize:          116
+; elim ap -> fp       16
+; elim fp -> sp       102
+; saved regs: R4 R5 R6 R7 R8 R9 R10
+	; start of prologue
+	PUSHM.W	#7, R10
+	SUB.W	#102, R1
+	; end of prologue
+	MOV.W	R12, 28(R1)
+	MOV.W	R13, 8(R1)
+	MOV.W	R14, 6(R1)
+	MOV.W	R1, R7
+	ADD.W	#30, R7
+	MOV.W	R7, @R1
+	MOV.W	R7, 2(R1)
+	ADD.W	#72, R7
+	MOV.W	R7, 26(R1)
+	MOV.B	#0, R6
+	MOV.B	#0, R5
+	MOV.W	#0, 10(R1)
+	MOV.W	#0, 12(R1)
+	MOV.B	#1, R4
+	MOV.W	R6, R12
+.L338:
+	MOV.W	8(R1), R7
+	MOV.W	@R7, R8
+	MOV.W	2(R7), R9
+	MOV.W	4(R7), R10
+	MOV.W	6(R7), R11
+	ADD.W	#8, R7
+	MOV.W	R7, 8(R1)
+	MOV.W	6(R1), R7
+	MOV.W	@R7, 4(R1)
+	MOV.W	2(R7), 18(R1)
+	MOV.W	4(R7), 20(R1)
+	MOV.W	6(R7), 22(R1)
+	ADD.W	#8, R7
+	MOV.W	R7, 6(R1)
+	MOV.W	4(R1), R13
+	ADD.W	R8, R13
+	MOV.W	R4, R14
+	CMP.W	R8, R13 { JLO	.L318
+	MOV.B	#0, R14
+.L318:
+	MOV.W	18(R1), R15
+	ADD.W	R9, R15
+	MOV.B	#1, R7
+	CMP.W	R9, R15 { JLO	.L319
+	MOV.B	#0, R7
+.L319:
+	ADD.W	R15, R14
+	MOV.W	R4, R6
+	CMP.W	R15, R14 { JLO	.L320
+	MOV.B	#0, R6
+.L320:
+	BIS.W	R6, R7
+	ADD.W	R13, R12
+	MOV.W	R12, 16(R1)
+	MOV.W	R4, R15
+	CMP.W	R13, R12 { JLO	.L323
+	MOV.B	#0, R15
+.L323:
+	MOV.W	R14, R13
+	ADD.W	R5, R13
+	MOV.B	#1, R12
+	CMP.W	R14, R13 { JLO	.L324
+	MOV.B	#0, R12
+.L324:
+	ADD.W	R13, R15
+	MOV.W	R15, 14(R1)
+	MOV.W	R4, R14
+	CMP.W	R13, R15 { JLO	.L325
+	MOV.B	#0, R14
+.L325:
+	BIS.W	R14, R12
+	MOV.W	10(R1), R14
+	ADD.W	R7, R14
+	MOV.B	#1, R15
+	CMP.W	R7, R14 { JLO	.L326
+	MOV.B	#0, R15
+.L326:
+	ADD.W	R14, R12
+	MOV.W	R12, 10(R1)
+	MOV.W	R4, R12
+	CMP.W	R14, 10(R1) { JLO	.L327
+	MOV.B	#0, R12
+.L327:
+	BIS.W	R12, R15
+	ADD.W	12(R1), R15
+	MOV.W	R15, 12(R1)
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R12, R5
+	MOV.W	R13, R6
+	MOV.W	R14, R7
+	MOV.W	R15, 24(R1)
+	MOV.W	4(R1), R8
+	MOV.W	18(R1), R9
+	MOV.W	20(R1), R10
+	MOV.W	22(R1), R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	ADD.W	R5, R12
+	MOV.W	R12, 4(R1)
+	MOV.W	R4, R12
+	CMP.W	R5, 4(R1) { JLO	.L328
+	MOV.B	#0, R12
+.L328:
+	ADD.W	R6, R13
+	MOV.B	#1, R10
+	CMP.W	R6, R13 { JLO	.L329
+	MOV.B	#0, R10
+.L329:
+	MOV.W	R12, R6
+	ADD.W	R13, R6
+	MOV.W	R4, R12
+	CMP.W	R13, R6 { JLO	.L330
+	MOV.B	#0, R12
+.L330:
+	BIS.W	R12, R10
+	ADD.W	R7, R14
+	MOV.B	#1, R12
+	CMP.W	R7, R14 { JLO	.L331
+	MOV.B	#0, R12
+.L331:
+	MOV.W	R10, R7
+	ADD.W	R14, R7
+	MOV.W	R4, R13
+	CMP.W	R14, R7 { JLO	.L332
+	MOV.B	#0, R13
+.L332:
+	BIS.W	R13, R12
+	MOV.W	24(R1), R5
+	ADD.W	R15, R5
+	ADD.W	R12, R5
+	MOV.W	16(R1), R8
+	MOV.W	14(R1), R9
+	MOV.W	10(R1), R10
+	MOV.W	12(R1), R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	4(R1), R8
+	ADD.W	R12, R8
+	MOV.W	R4, R9
+	CMP.W	4(R1), R8 { JLO	.L333
+	MOV.B	#0, R9
+.L333:
+	ADD.W	R6, R13
+	MOV.B	#1, R10
+	CMP.W	R6, R13 { JLO	.L334
+	MOV.B	#0, R10
+.L334:
+	ADD.W	R13, R9
+	MOV.W	R4, R12
+	CMP.W	R13, R9 { JLO	.L335
+	MOV.B	#0, R12
+.L335:
+	BIS.W	R12, R10
+	ADD.W	R7, R14
+	MOV.B	#1, R12
+	CMP.W	R7, R14 { JLO	.L336
+	MOV.B	#0, R12
+.L336:
+	ADD.W	R14, R10
+	MOV.W	R4, R13
+	CMP.W	R14, R10 { JLO	.L337
+	MOV.B	#0, R13
+.L337:
+	BIS.W	R13, R12
+	ADD.W	R15, R5
+	ADD.W	R12, R5
+	MOV.W	R5, R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_sllll
+	BIS.W	16(R1), R12
+	MOV.W	2(R1), R7
+	MOV.W	R12, @R7
+	BIS.W	14(R1), R13
+	MOV.W	R13, 2(R7)
+	MOV.W	R14, 4(R7)
+	MOV.W	R15, 6(R7)
+	ADD.W	#8, R7
+	MOV.W	R7, 2(R1)
+	MOV.W	R5, R11
+	MOV.B	#32, R12
+	CALL	#__mspabi_srlll
+	MOV.W	R13, R5
+	MOV.W	R14, 10(R1)
+	MOV.W	R15, 12(R1)
+	CMP.W	R7, 26(R1) { JNE	.L338
+	MOV.W	R1, R12
+	ADD.W	#30, R12
+	CALL	#p521_sc_gte_n
+	MOV.W	R12, R14
+	MOV.W	R1, R13
+	ADD.W	#30, R13
+	MOV.W	28(R1), R12
+	CALL	#p521_sc_csub_n
+	MOV.B	#72, R14
+	MOV.B	#0, R13
+	MOV.W	R1, R12
+	ADD.W	#30, R12
+	CALL	#memset
+	MOV.W	@R1, R7
+	; start of epilogue
+	ADD.W	#102, R1
+	POPM.W	#7, r10
+	RET
+	.size	w1435_sc_add, .-w1435_sc_add
+	.balign 2
+	.global	w1435_fe_equal
+	.type	w1435_fe_equal, @function
+w1435_fe_equal:
+; start of function
+; attributes: 
+; framesize_regs:     14
+; framesize_locals:   172
+; framesize_outgoing: 0
+; framesize:          186
+; elim ap -> fp       16
+; elim fp -> sp       172
+; saved regs: R4 R5 R6 R7 R8 R9 R10
+	; start of prologue
+	PUSHM.W	#7, R10
+	SUB.W	#172, R1
+	; end of prologue
+	MOV.W	R12, R10
+	MOV.W	R1, R15
+	ADD.W	#4, R15
+	MOV.W	R1, R9
+	ADD.W	#84, R9
+	MOV.W	R15, R14
+.L341:
+	MOV.W	#-4, R7
+	MOV.W	#2047, R8
+	SUB	@R10+, R7 { SUBC	@R10+, R8
+	MOV.W	R7, @R14
+	MOV.W	R8, 2(R14)
+	ADD.W	#4, R14
+	CMP.W	R9, R14 { JNE	.L341
+	MOV.W	#-4, R8
+	MOV.B	#127, R9
+	SUB	80(R12), R8 { SUBC	82(R12), R9
+	MOV.W	R8, 84(R1)
+	MOV.W	R9, 86(R1)
+	MOV.W	R15, R14
+	ADD.W	#84, R14
+	MOV.W	R15, R12
+.L342:
+	MOV.W	@R12+, R10
+	MOV.W	@R12+, R11
+	MOV.W	R10, R7
+	MOV.W	R11, R8
+	ADD	@R13+, R7 ; cy
+	ADDC	@R13+, R8
+	MOV.W	R7, -4(R12)
+	MOV.W	R8, -2(R12)
+	CMP.W	R14, R12 { JNE	.L342
+	MOV.W	R1, R8
+	ADD.W	#88, R8
+	MOV.W	R8, @R1
+	MOV.W	R8, R4
+	MOV.W	R8, R12
+.L343:
+	MOV.W	@R15+, @R12
+	MOV.W	@R15+, 2(R12)
+	ADD.W	#4, R12
+	CMP.W	R14, R15 { JNE	.L343
+	MOV.W	170(R1), R13
+	MOV.W	R13, R9
+	AND.B	#31, R9
+	MOV.W	R9, 170(R1)
+	MOV.W	168(R1), R12
+	MOV.B	#21, R14
+	CALL	#__mspabi_srll
+	ADD	88(R1), R12 ; cy
+	ADDC	90(R1), R13
+	MOV.W	R12, 88(R1)
+	MOV.W	R13, 90(R1)
+	MOV.B	#168, R10
+	ADD.W	R1, R10
+	MOV.W	R10, 2(R1)
+	MOV.W	#-1, R9
+	MOV.W	#511, R5
+	MOV.B	#0, R10
+	MOV.B	#0, R8
+	MOV.B	#25, R6
+	BR	#.L345
+.L349:
+	MOV.W	@R4, R12
+	MOV.W	2(R4), R13
+.L345:
+	MOV.W	R6, R14
+	CALL	#__mspabi_srll
+	MOV.W	R12, R14
+	MOV.W	R13, R15
+	ADD	4(R4), R14 ; cy
+	ADDC	6(R4), R15
+	MOV.W	R14, 4(R4)
+	MOV.W	R15, 6(R4)
+	MOV.W	@R4, R13
+	MOV.W	2(R4), R12
+	AND.W	#511, R12
+	MOV.W	R12, 2(R4)
+	ADD.W	#4, R4
+	BIS.W	R13, R10
+	BIS.W	R12, R8
+	AND.W	R13, R9
+	AND.W	R12, R5
+	CMP.W	2(R1), R4 { JNE	.L349
+	MOV.W	168(R1), R6
+	MOV.W	170(R1), R7
+	MOV.B	#84, R14
+	MOV.B	#0, R13
+	MOV.W	R1, R12
+	ADD.W	#88, R12
+	CALL	#memset
+	MOV.W	@R1, R11
+	INV.W	R9
+	XOR.W	#511, R5
+	BIS.W	R5, R9
+	MOV.W	R9, R12
+	ADD.W	#-1, R12
+	BIC.W	R9, R12
+	MOV.W	R12, R13
+	RPT	#15 { RRUX.W	R13
+	MOV.W	R6, R14
+	INV.W	R14
+	MOV.W	R7, R12
+	XOR.W	#31, R12
+	BIS.W	R12, R14
+	MOV.W	R14, R12
+	ADD.W	#-1, R12
+	BIC.W	R14, R12
+	RPT	#15 { RRUX.W	R12
+	AND.B	R13, R12
+	BIS.W	R6, R10
+	BIS.W	R7, R8
+	BIS.W	R8, R10
+	MOV.W	R10, R13
+	ADD.W	#-1, R13
+	BIC.W	R10, R13
+	RPT	#15 { RRUX.W	R13
+	BIS.B	R13, R12
+	AND.B	#1, R12
+	; start of epilogue
+	ADD.W	#172, R1
+	POPM.W	#7, r10
+	RET
+	.size	w1435_fe_equal, .-w1435_fe_equal
+	.balign 2
+	.global	w1435_fe_cmov
+	.type	w1435_fe_cmov, @function
+w1435_fe_cmov:
+; start of function
+; attributes: 
+; framesize_regs:     12
+; framesize_locals:   2
+; framesize_outgoing: 0
+; framesize:          14
+; elim ap -> fp       14
+; elim fp -> sp       2
+; saved regs: R5 R6 R7 R8 R9 R10
+	; start of prologue
+	PUSHM.W	#6, R10
+	SUB.W	#2, R1
+	; end of prologue
+	MOV.W	R14, @R1
+	MOV.W	@R1, R14
+	BIT.W	#0x8000, R14 { SUBC.W	R15, R15 { INV.W	R15, R15
+	MOV.W	R14, R5
+	ADD	#-1, R5 ; cy
+	MOV.W	R15, R6
+	ADDC	#-1, R6
+	MOV.B	#0, R10
+	MOV.B	#0, R11
+	SUB	R14, R10 { SUBC	R15, R11
+	MOV.W	R12, R7
+	ADD.W	#84, R7
+.L351:
+	MOV.W	@R12, R8
+	MOV.W	2(R12), R15
+	ADD.W	#4, R12
+	MOV.W	@R13, R9
+	MOV.W	2(R13), R14
+	ADD.W	#4, R13
+	AND.W	R5, R8
+	AND.W	R6, R15
+	AND.W	R10, R9
+	AND.W	R11, R14
+	BIS.W	R9, R8
+	MOV.W	R8, -4(R12)
+	BIS.W	R14, R15
+	MOV.W	R15, -2(R12)
+	CMP.W	R7, R12 { JNE	.L351
+	; start of epilogue
+	ADD.W	#2, R1
+	POPM.W	#6, r10
+	RET
+	.size	w1435_fe_cmov, .-w1435_fe_cmov
+	.section	.rodata
+	.balign 2
+	.type	p521_sc_half_n, @object
+	.size	p521_sc_half_n, 72
+p521_sc_half_n:
+	.short	12804
+	.short	18588
+	.short	-9329
+	.short	23991
+	.short	9175
+	.short	17614
+	.short	-6948
+	.short	7642
+	.short	-11544
+	.short	31620
+	.short	164
+	.short	-16410
+	.short	-13515
+	.short	-8297
+	.short	17345
+	.short	10435
+	.short	-3
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	255
+	.short	0
+	.short	0
+	.short	0
+	.balign 2
+	.type	p521_sc_nc, @object
+	.size	p521_sc_nc, 40
+p521_sc_nc:
+	.short	-25609
+	.short	28359
+	.short	18657
+	.short	17552
+	.short	-18351
+	.short	30307
+	.short	13895
+	.short	-15286
+	.short	23087
+	.short	2294
+	.short	-329
+	.short	-32717
+	.short	27028
+	.short	16592
+	.short	30844
+	.short	-20871
+	.short	5
+	.short	0
+	.short	0
+	.short	0
+	.balign 2
+	.type	p521_sc_n, @object
+	.size	p521_sc_n, 72
+p521_sc_n:
+	.short	25609
+	.short	-28360
+	.short	-18658
+	.short	-17553
+	.short	18350
+	.short	-30308
+	.short	-13896
+	.short	15285
+	.short	-23088
+	.short	-2295
+	.short	328
+	.short	32716
+	.short	-27029
+	.short	-16593
+	.short	-30845
+	.short	20870
+	.short	-6
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	-1
+	.short	511
+	.short	0
+	.short	0
+	.short	0
+	.balign 2
+	.type	p521_scalar_zero, @object
+	.size	p521_scalar_zero, 72
+p521_scalar_zero:
+	.zero	72
+	.ident	"GCC: (Mitto Systems Limited - msp430-gcc 9.3.1.11) 9.3.1"
+	.mspabi_attribute 4, 2
+	.mspabi_attribute 6, 1
+	.mspabi_attribute 8, 1
+	.gnu_attribute 4, 1
