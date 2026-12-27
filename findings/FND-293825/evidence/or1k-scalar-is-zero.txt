@@ -1,0 +1,115 @@
+Evidence for finding FND-293825 (TASK-106473, LSE-337662)
+
+Server target: OpenRISC 1000, or1k-elf-gcc 13.2.0, p521_scalar_is_zero (scalar_impl.h:486-494).
+
+== Pinned source: rbitcoin-org/libsecp521r1 commit 5576d1da62415864b2046e0e208ad63f89d95258 (PIN-EXT-ext-libsecp521r1)
+git hash-object on the read copy (each matched baseline/external/PIN-EXT-ext-libsecp521r1.md):
+  8278df4baf268279963cdadd4825db7f699ccb2d p521/src/scalar_impl.h
+  0ba766e7357c1d18aebd5e841677ca7de5f9924e p521/src/field_21x25_impl.h
+  4aff7f1cfacda0895129a00726ce293943824a68 p521/src/ecmult_gen_impl.h
+  ffa2d7c46d333bc5c2ac4d9864092369fae28f3c p521/src/eckey_impl.h
+  7a31248104e815790ffd60f8a6753c8530e94a42 p521/README.md
+  164c97e260fc3186ec65b413963686a74d06971b p521/src/scalar.h
+  9f6f1c1bad342f4ead756bc1c4dcf19c797b9d46 p521/src/field_impl.h
+  3a8797debe09271ebc3a9519e16d6a8fba2d48c3 src/util.h
+  ae2df246c225fc0d39776ca1858ed25c598b32b4 p521/src/ctime_tests.c
+
+== Toolchain versions
+  or1k-elf-gcc (GCC 13.2.0-6ubuntu1 Debian 1.0.6) 13.2.0
+  gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+  Ubuntu clang version 18.1.3 (1ubuntu1)
+  avr-gcc (GCC) 7.3.0
+  sh-elf-gcc (GCC 13.2.0-3ubuntu1 Debian 8ubuntu1) 13.2.0
+  msp430-elf-gcc (Mitto Systems Limited - msp430-gcc 9.3.1.11) 9.3.1
+
+== Probe (unmodified headers, VERIFY and EXHAUSTIVE_TEST_ORDER not defined)
+#include "scalar.h"
+#include "scalar_impl.h"
+int w1635_siz(const p521_scalar *a) { return p521_scalar_is_zero(a); }
+
+Commands (compile-only -S; nothing linked or executed):
+  or1k-elf-gcc -O1|-O2|-O3|-Os [-mcmov] [-DUSE_FORCE_WIDEMUL_INT128_STRUCT] [-mhard-mul] -S -isystem <or1k shim> -I<pinned>/p521/src -I<pinned>/src -o <out>.s probe.c
+  gcc-13 -O2 -S ...; clang-18 -O2 -S ...; sh-elf-gcc -m2a|-m4 -O2 -S ...; avr-gcc -mmcu=atmega328p -O2 -S ...; msp430-elf-gcc -mmcu=msp430f5529 -O2 -S ...
+The shim is declarative-only: prototypes/typedefs for string.h, stdio.h, stdlib.h and the or1k stdint-gcc.h shim.
+
+== Function-body branch totals (wrapper w1635_siz only; loop latch is public pointer/counter)
+file                                         toolchain                                    opt    branches note
+siz_or1k_def_O1.s                            or1k-elf-gcc 13.2.0                          -O1    2        1 secret l.sfeq+l.bf at L493
+siz_or1k_def_O2.s                            or1k-elf-gcc 13.2.0                          -O2    2        1 secret l.sfeq+l.bf at L493
+siz_or1k_def_O3.s                            or1k-elf-gcc 13.2.0                          -O3    1        1 secret l.sfeq+l.bf at L493, loop unrolled
+siz_or1k_def_Os.s                            or1k-elf-gcc 13.2.0                          -Os    2        1 secret l.sfeq+l.bf at L493
+siz_or1k_mcmov_O2.s                          or1k-elf-gcc 13.2.0 -mcmov                   -O2    1        0 secret; loop only; l.cmov r11, r11, r0
+siz_or1k_s958_O2.s                           or1k-elf-gcc 13.2.0 -DUSE_FORCE_WIDEMUL_INT128_STRUCT -O2    2        same md5 as default -O2; width-independent function
+siz_or1k_hardmul_O2.s                        or1k-elf-gcc 13.2.0 -mhard-mul               -O2    2        same md5 as default -O2
+siz_gcc13_O2.s                               gcc-13 13.3.0 x86-64                         -O2    1        loop jne only; sete %al for acc == 0
+siz_clang18_O2.s                             clang-18 18.1.3 x86-64                       -O2    0        sete %al, no branch
+siz_sh2a_O2.s                                sh-elf-gcc 13.2.0 -m2a                       -O2    1        loop bf.s only; tst + movt r0 (branchless)
+siz_avr_O2.s                                 avr-gcc 7.3.0 atmega328p                     -O2    2        loop brne + secret breq .L3 (already FND-291435)
+siz_msp430_O2.s                              msp430-elf-gcc 9.3.1.11 msp430f5529          -O2    1        loop JNE only; ADD/BIC/RPT RRUX fold
+
+== Verbatim -O2 default or1k body (siz_or1k_def_O2.s)
+	.file	"probe.c"
+	.section	.text
+	.align 4
+	.global	w1635_siz
+	.type	w1635_siz, @function
+w1635_siz:
+	l.addi	r25, r3, 72
+	l.movhi	r17, hi(0)
+	l.movhi	r19, hi(0)
+.L2:
+	l.lwz	r23, 0(r3)
+	l.lwz	r21, 4(r3)
+	l.addi	r3, r3, 8
+	l.sfne	r25, r3
+	l.or	r17, r23, r17
+	l.bf	.L2
+	l.or	r19, r21, r19
+	l.or	r17, r17, r19
+	l.movhi	r19, hi(0)
+	l.sfeq	r17, r19
+	l.bf	.L4
+	l.ori	r11, r0, 1
+	l.movhi	r11, hi(0)
+.L4:
+	l.jr	r9
+	 l.nop
+
+	.size	w1635_siz, .-w1635_siz
+	.ident	"GCC: (GCC 13.2.0-6ubuntu1 Debian 1.0.6) 13.2.0"
+
+== Verbatim -O2 -mcmov or1k body (siz_or1k_mcmov_O2.s)
+	.file	"probe.c"
+	.section	.text
+	.align 4
+	.global	w1635_siz
+	.type	w1635_siz, @function
+w1635_siz:
+	l.addi	r25, r3, 72
+	l.movhi	r17, hi(0)
+	l.movhi	r19, hi(0)
+.L2:
+	l.lwz	r23, 0(r3)
+	l.lwz	r21, 4(r3)
+	l.addi	r3, r3, 8
+	l.sfne	r25, r3
+	l.or	r17, r23, r17
+	l.bf	.L2
+	l.or	r19, r21, r19
+	l.or	r17, r17, r19
+	l.movhi	r19, hi(0)
+	l.sfeq	r17, r19
+	l.ori	r11, r0, 1
+	l.jr	r9
+	l.cmov	r11, r11, r0
+	.size	w1635_siz, .-w1635_siz
+	.ident	"GCC: (GCC 13.2.0-6ubuntu1 Debian 1.0.6) 13.2.0"
+
+== Controls, -O2 excerpts: gcc-13 after the loop: movq %rax,%rdx; shrq $32,%rdx; orl %eax,%edx; sete %al
+   clang-18: por chain; movl %eax,%ecx; shrq $32,%rdx; orq %rdx,%rcx; sete %al
+   sh-elf-gcc -m2a: or r3,r2; tst r2,r2; rts; movt r0 (delay slot; T from tst, no branch)
+   msp430-elf-gcc 9.3.1.11: BIS.W accumulation; loop CMP.W R12,R6 { JNE .L2; MOV.W R9,R12; ADD.W #-1,R12; BIC.W R9,R12; RPT #15 { RRUX.W R12
+   avr-gcc 7.3.0: call __lshrdi3 + or chain + breq .L3 (secret; FND-291435)
+
+== Scope and limits
+Static compile-only assembly inspection of unmodified headers at commit 5576d1da. No OpenRISC, AVR, SH, MSP430 or x86 program was linked, executed or simulated; no dynamic branch count or timing measurement was made. Claim limited to or1k-elf-gcc 13.2.0 on 32-bit OpenRISC, release headers without VERIFY or EXHAUSTIVE_TEST_ORDER, -O1..-Os, and the default build plus -mcmov, -DUSE_FORCE_WIDEMUL_INT128_STRUCT and -mhard-mul controls.
