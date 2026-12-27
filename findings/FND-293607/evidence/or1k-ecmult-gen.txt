@@ -1,0 +1,104 @@
+FND-293607 evidence — or1k-elf-gcc 13.2.0 lowers the index == abs flag of the
+p521_ge_storage_cmov scan in p521_ecmult_gen (p521/src/ecmult_gen_impl.h:86-88)
+to a secret l.sfeq + l.bf branch
+
+Source: rbitcoin-org/libsecp521r1 at commit 5576d1da62415864b2046e0e208ad63f89d95258
+(PIN-EXT-ext-libsecp521r1). git hash-object (match
+baseline/external/PIN-EXT-ext-libsecp521r1.md):
+  p521/src/ecmult_gen_impl.h        4aff7f1cfacda0895129a00726ce293943824a68
+  p521/src/group_impl.h             e4879a33d4acb762f2fd5531d3a1b34d925a21b7
+  p521/src/field_21x25_impl.h       0ba766e7357c1d18aebd5e841677ca7de5f9924e
+  p521/src/precomputed_ecmult_gen.h 11994fbe8a6c6aaf3ad96d3bd1933de944f7db44
+  p521/README.md                    7a31248104e815790ffd60f8a6753c8530e94a42
+  p521/src/field_impl.h             9f6f1c1bad342f4ead756bc1c4dcf19c797b9d46
+  p521/src/scalar_impl.h            8278df4baf268279963cdadd4825db7f699ccb2d
+  src/util.h                        3a8797debe09271ebc3a9519e16d6a8fba2d48c3
+  src/assumptions.h                 c87c74c9cf29e0708b29fd649cf1f818e436b625
+
+Toolchains:
+  or1k-elf-gcc (GCC 13.2.0-6ubuntu1 Debian 1.0.6) 13.2.0
+  sh-elf-gcc (GCC 13.2.0-3ubuntu1 Debian 8ubuntu1) 13.2.0
+  gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+  clang-18 (Ubuntu clang version 18.1.3 (1ubuntu1)) 18.1.3
+
+Probe probe_eg.c (compile-only; VERIFY and EXHAUSTIVE_TEST_ORDER not defined):
+  #include "util.h"
+  #include "field_impl.h"
+  #include "scalar_impl.h"
+  #include "group_impl.h"
+  #include "ecmult_gen_impl.h"
+  __attribute__((noinline))
+  void w1625_eg(const p521_ecmult_gen_context *ctx, p521_gej *r, const p521_scalar *k) {
+      p521_ecmult_gen(ctx, r, k);
+  }
+w1625_eg is a three-instruction tail call; the measured body is the emitted
+p521_ecmult_gen function (for clang it is inlined into w1625_eg).
+
+Commands (-S only, nothing linked or executed):
+  or1k-elf-gcc -O1|-O2|-O3|-Os -S probe_eg.c -I p521/src -I src -isystem shim-or1k
+  or1k-elf-gcc -O1..-Os -S -mcmov ... (control)
+  or1k-elf-gcc -O1..-Os -S -DUSE_FORCE_WIDEMUL_INT128_STRUCT ...
+  sh-elf-gcc -m2a -O1..-Os -S ...
+  gcc-13 -O1..-Os -S ...
+  clang-18 -O1..-Os -S ...
+The or1k shim is declarative only (stdint.h includes stdint-gcc.h, size_t and
+NULL, prototypes for memcpy/memset/printf; no code).
+
+Conditional branches in the emitted p521_ecmult_gen body (l.bf/l.bnf for or1k,
+jcc for x86-64, bf/bt for sh-elf), and count of equality flag sites (comparison
+materialized into a register):
+
+variant                     -O1  -O2  -O3  -Os   note
+or1k 13.2.0 default 21x25    43   39   99   26   one equality flag site at every level (index == abs); 0 l.cmov
+or1k 13.2.0 -mcmov           27   23   23   11   0 equality sites; l.cmov for the flag
+or1k 13.2.0 9x58 forced      84   83  251   40   same equality site; rest 9x58 carries
+gcc-13 13.3.0 x86-64         24   23    5   11   sete for the flag
+clang-18 18.1.3 x86-64       22    4    4   24   sete for the flag (inlined into w1625_eg)
+sh-elf 13.2.0 -m2a           61   64   62   60   cmp/eq + movt for the flag
+
+or1k default 21x25, -O2 (p521_ecmult_gen body, verbatim):
+	l.andi	r29, r29, 31
+	l.movhi	r21, hi(0)
+	l.ori	r31, r0, 32
+.L131:
+	l.sfeq	r29, r21
+	l.bf	.L170
+	l.ori	r23, r0, 1
+	l.movhi	r23, hi(0)
+.L170:
+	l.sw	48(r1), r23
+r29 is abs (bits ^ (0 - sign)) & 31 from L81-82, r21 is the index counter from
+0 to 31 (l.ori r31,r0,32). The branch is taken exactly when abs == index and
+skips the l.movhi that would zero the flag; l.ori is in the delay slot. The flag
+then feeds the branchless volatile mask of p521_fe_storage_cmov
+(field_21x25_impl.h:312-323) via p521_ge_storage_cmov (group_impl.h:858-861).
+Same site at -O1 (l.sfeq r31, r27; l.bf .L180; l.ori r11, r0, 1; l.j .L180;
+l.movhi r11, hi(0)), -O3 (l.sfeq r17, r19; l.bf .L179; l.ori r17, r0, 1;
+l.movhi r17, hi(0)) and -Os (l.sw 12(r1); l.sfeq r19, r17; ... l.bf .L109;
+l.ori r5, r0, 1; l.movhi r5, hi(0)).
+Loop arithmetic: comb_off runs 7 down to 0 (COMB_SPACING - 1 = 8 - 1), with
+COMB_BLOCKS 11 and COMB_POINTS 32 (precomputed_ecmult_gen.h:30-40), so the
+index == abs comparison is evaluated 11 * 8 * 32 = 2816 times per
+p521_ecmult_gen call. The remaining conditional branches in the body come from
+inlined helper code (p521_gej_add_ge, p521_fe_storage_cmov word loops, scalar
+carries) and are not part of this record's claim.
+
+or1k default 21x25, -O2 with -mcmov (control), around the same flag:
+	l.sfeq	r18, r21
+	l.ori	r19, r0, 1
+	l.cmov	r19, r19, r0
+(no branch; 0 equality flag sites in the body at every level).
+
+or1k 9x58 (-DUSE_FORCE_WIDEMUL_INT128_STRUCT), -O2: same equality site present
+(1 site); body has 83 branches, the rest 9x58 carry/cmov lowerings.
+
+Controls, -O2 verbatim:
+gcc-13 x86-64: set e for index == abs (sete %r8b; 23 branches, 1 sete)
+clang-18 x86-64: sete %cl (4 branches, 2 sete)
+sh-elf-gcc -m2a: cmp/eq and movt feed the flag (64 branches, 3 cmp/eq, 4 movt)
+None of the control branches is conditioned on the equality.
+
+Scope: static assembly inspection only; no program was executed or simulated and
+no dynamic branch count or timing was measured. Limited to or1k-elf-gcc 13.2.0,
+32-bit OpenRISC, default 21x25 and forced 9x58 builds, release headers without
+VERIFY or EXHAUSTIVE_TEST_ORDER, the cited lines and -O1..-Os.
