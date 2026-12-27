@@ -1,0 +1,185 @@
+or1k-elf-gcc 13.2.0 p521_scalar_half lowering evidence (FND-288776, TASK-108322, LSE-332354)
+==========================================================================================
+
+Source: rbitcoin-org/libsecp521r1 at commit 5576d1da62415864b2046e0e208ad63f89d95258 (PIN-EXT-ext-libsecp521r1).
+Read-only tree at /home/marian/.hermes/cache/scratch/w1552/src; blob hashes verified against the pin manifest:
+  8278df4baf268279963cdadd4825db7f699ccb2d  p521/src/scalar_impl.h
+  164c97e260fc3186ec65b413963686a74d06971b  p521/src/scalar.h
+  7a31248104e815790ffd60f8a6753c8530e94a42  p521/README.md
+  3a8797debe09271ebc3a9519e16d6a8fba2d48c3  src/util.h
+  9873ecf5e63834a4207bb501beac3e371c8aac2c  p521/src/ecmult_const_impl.h
+  4aff7f1cfacda0895129a00726ce293943824a68  p521/src/ecmult_gen_impl.h
+
+Compiler versions (host):
+  or1k-elf-gcc (GCC 13.2.0-6ubuntu1 Debian 1.0.6) 13.2.0
+  msp430-elf-gcc (Mitto Systems Limited - msp430-gcc 9.3.1.11) 9.3.1
+  avr-gcc (GCC) 7.3.0
+  sh-elf-gcc (GCC 13.2.0-3ubuntu1 Debian 8ubuntu1) 13.2.0
+  gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+  Ubuntu clang version 18.1.3 (1ubuntu1)
+
+Probe probe_sh.c (one wrapper, unmodified headers, VERIFY off, EXHAUSTIVE_TEST_ORDER off):
+  #include "util.h"
+  #include "field_impl.h"
+  #include "scalar_impl.h"
+  int wsh(p521_scalar *r, const p521_scalar *a) { p521_scalar_half(r, a); return 0; }
+
+Commands (INCs: -Isrc/p521/src -Isrc/src; or1k uses -isystem shim, a declarative-only libc header shim):
+  or1k-elf-gcc -isystem shim -DUSE_FORCE_WIDEMUL_INT128_STRUCT -O{1,2,3,s} -S probe_sh.c -o psh_or1k_s9x58_O*.s
+  or1k-elf-gcc -isystem shim                                      -O{1,2,3,s} -S probe_sh.c -o psh_or1k_def_O*.s
+  msp430-elf-gcc -mmcu=msp430g2553 -DUSE_FORCE_WIDEMUL_INT128_STRUCT -O{1,2,3,s} -S probe_sh.c
+  avr-gcc -mmcu=atmega328p -DUSE_FORCE_WIDEMUL_INT128_STRUCT -O{1,2,3,s} -S probe_sh.c
+  sh-elf-gcc -m2a -DUSE_FORCE_WIDEMUL_INT128_STRUCT -O{1,2,3,s} -S probe_sh.c
+  gcc-13 -DUSE_FORCE_WIDEMUL_INT128_STRUCT -O{1,2,3,s} -S probe_sh.c ; clang-18 (same flag)
+
+Preprocessor state on or1k-elf-gcc 13.2.0 (-dM -E): default SECP256K1_WIDEMUL_INT64 1;
+  with -DUSE_FORCE_WIDEMUL_INT128_STRUCT: SECP256K1_WIDEMUL_INT128 1 + SECP256K1_INT128_STRUCT 1;
+  SECP256K1_INT128_NATIVE is not defined in either, so p521_u64_addc takes the 32-bit-half #else path
+  (scalar_impl.h:37-40) in both builds.
+
+Conditional branch counts in the FUNCTION BODY of wsh:
+  target/variant                      -O1  -O2  -O3  -Os
+  or1k-elf-gcc struct (9x58)           7    7   34    7
+  or1k-elf-gcc default (INT64)         7    7   34    7
+  msp430-elf-gcc 9.3.1.11 struct       26   25  152   25
+  avr-gcc 7.3.0 atmega328p struct       3    3    1    3
+  sh-elf-gcc 13.2.0 -m2a struct         3    3    1    2
+  gcc-13 x86-64 struct                  3    3    1    3
+  clang-18 x86-64 struct                0    0    0    0
+  (or1k -O2: 7 l.bf; -O3: 34 l.bf, unrolled.)
+  (avr: two cp/cpc loop-pointer equality tests + memset brne; sh: dt + bf.s loop branches; x86 gcc: two cmpq
+   loop latches + one stack-canary jne.)
+
+Verbatim or1k-elf-gcc 13.2.0 -DUSE_FORCE_WIDEMUL_INT128_STRUCT -O2 wsh body (psh_or1k_s9x58_O2.s):
+```asm
+wsh:
+	l.addi	r1, r1, -80
+	l.lwz	r17, 4(r4)
+	l.andi	r17, r17, 1
+	l.sw	0(r1), r17
+	l.movhi	r17, hi(0)
+	l.lwz	r13, 0(r1)
+	l.sw	76(r1), r9
+	l.sfne	r13, r17
+	l.bf	.L10
+	l.ori	r17, r0, 1
+	l.movhi	r17, hi(0)
+.L10:
+	l.ori	r19, r0, 31
+	l.movhi	r21, ha(.LANCHOR0)
+	l.srl	r15, r13, r19
+	l.addi	r21, r21, lo(.LANCHOR0)
+	l.addi	r29, r1, 4
+	l.sub	r13, r0, r13
+	l.sub	r15, r15, r17
+	l.addi	r12, r21, 72
+	l.or	r25, r29, r29
+	l.movhi	r23, hi(0)
+.L2:
+	l.lwz	r17, 4(r21)
+	l.and	r17, r17, r13
+	l.lwz	r19, 4(r4)
+	l.add	r17, r19, r17
+	l.sfltu	r17, r19
+	l.add	r23, r17, r23
+	l.bf	.L6
+	l.ori	r31, r0, 1
+	l.movhi	r31, hi(0)
+.L6:
+	l.sfltu	r23, r17
+	l.bf	.L7
+	l.ori	r19, r0, 1
+	l.movhi	r19, hi(0)
+.L7:
+	l.lwz	r17, 0(r21)
+	l.and	r17, r17, r15
+	l.lwz	r27, 0(r4)
+	l.add	r17, r27, r17
+	l.add	r19, r19, r31
+	l.sfltu	r17, r27
+	l.add	r19, r17, r19
+	l.bf	.L8
+	l.ori	r27, r0, 1
+	l.movhi	r27, hi(0)
+.L8:
+	l.sfltu	r19, r17
+	l.bf	.L9
+	l.ori	r17, r0, 1
+	l.movhi	r17, hi(0)
+.L9:
+	l.addi	r21, r21, 8
+	l.sw	4(r25), r23
+	l.sw	0(r25), r19
+	l.sfne	r12, r21
+	l.add	r23, r17, r27
+	l.addi	r4, r4, 8
+	l.bf	.L2
+	l.addi	r25, r25, 8
+	l.addi	r19, r1, 12
+	l.or	r21, r3, r3
+	l.addi	r13, r29, 72
+	l.lwz	r17, 4(r1)
+	l.lwz	r27, 8(r1)
+.L3:
+	l.ori	r25, r0, 31
+	l.ori	r15, r0, 1
+	l.sll	r31, r17, r25
+	l.srl	r23, r27, r15
+	l.srl	r17, r17, r15
+	l.lwz	r27, 4(r19)
+	l.sll	r25, r27, r25
+	l.or	r25, r25, r17
+	l.or	r23, r31, r23
+	l.lwz	r17, 0(r19)
+	l.addi	r19, r19, 8
+	l.sw	0(r21), r25
+	l.sw	4(r21), r23
+	l.sfne	r13, r19
+	l.bf	.L3
+	l.addi	r21, r21, 8
+	l.ori	r17, r0, 31
+	l.lwz	r19, 68(r1)
+	l.sll	r21, r19, r17
+	l.lwz	r17, 72(r1)
+	l.srl	r17, r17, r15
+	l.or	r17, r21, r17
+	l.srl	r19, r19, r15
+	l.sw	64(r3), r19
+	l.sw	68(r3), r17
+	l.ori	r5, r0, 72
+	l.movhi	r4, hi(0)
+	l.jal	memset
+	l.or	r3, r29, r29
+	l.movhi	r11, hi(0)
+	l.lwz	r9, 76(r1)
+	l.jr	r9
+	l.addi	r1, r1, 80
+```
+
+Controls, branch lines at -O2:
+  -- psh_avr_s9x58_O2.s
+     breq .+2
+     breq .+2
+     brne 0b
+  -- psh_sh2a_s9x58_O2.s
+     dt	r10
+     bf.s	.L2
+     dt	r5
+     bf.s	.L3
+     dt	r1
+     bf.s	.L5
+  -- psh_x86_gcc_s9x58_O2.s
+     jne	.L2
+     jne	.L3
+     jne	.L9
+  -- psh_or1k_def_O2.s
+     l.bf	.L10
+     l.bf	.L6
+     l.bf	.L7
+     l.bf	.L8
+     l.bf	.L9
+     l.bf	.L2
+     l.bf	.L3
+
+Scope: compile-only (-S) analysis; no OpenRISC program was linked, executed or simulated and no dynamic
+branch count or timing measurement was made. VERIFY and EXHAUSTIVE_TEST_ORDER undefined.
