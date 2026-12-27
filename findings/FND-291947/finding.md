@@ -155,14 +155,14 @@ links:
     target: "FND-174049"
     note: "avr-gcc 14 on 21x25 mul_inner and sqr_inner; different compiler version and width."
 follow_ups:
-  - title: "Does avr-gcc 7.3.0 keep the 9x58 p521_fe_mul_inner carry compares at -O0 and -Og?"
-    question: "With avr-gcc 7.3.0 for ATmega328P and ATmega2560 at -O0 and -Og (VERIFY off, -DUSE_FORCE_WIDEMUL_INT128_STRUCT), does the 9x58 struct p521_fe_mul_inner (p521/src/curves/secp521r1_field_mul.h:157-263) emit the same call __cmpdi2 plus breq .+2; brsh pair for each carry compare, and how many conditional branches in the function body at each level?"
-    why: "This record measured 130 branches at -O1/-O2/-O3 and 2 at -Os; no record names the avr-gcc 7.3.0 9x58 p521_fe_mul_inner at -O0 or -Og, and FND-122454 showed -O0/-Og behavior differs for p521_scalar_cond_negate on another compiler."
+  - title: "Does avr-gcc 7.3.0 lower the 9x58 p521_fe_impl_mul_int_unchecked loop to secret branches?"
+    question: "With avr-gcc 7.3.0 for ATmega328P and ATmega2560 at -O1, -O2, -O3 and -Os (VERIFY off, -DUSE_FORCE_WIDEMUL_INT128_STRUCT), does the 9x58 p521_fe_impl_mul_int_unchecked loop (p521/src/field_9x58_impl.h, lines 316-322, r->n[i] *= (uint64_t)a) lower its 64-bit multiplies and adds to conditional branches, and how many at each level?"
+    why: "This record shows the 9x58 struct p521_fe_mul_inner carry compares become 130 branches on avr-gcc 7.3.0; open sibling records ask the same for sh-elf 13.2.0, or1k and msp430 on p521_fe_impl_mul_int_unchecked, and no record names the avr-gcc 7.3.0 9x58 lowering of that loop."
     targets: ["IMP-ext-libsecp521r1", "COD-ext-libsecp521r1-field-safegcd"]
     severity_guess: low
-  - title: "Does clang-18 --target=avr lower the 9x58 struct p521_fe_mul_inner carry compare to branches?"
-    question: "With clang-18 --target=avr -mmcu=atmega328p or atmega2560 at -O1, -O2, -O3 and -Os (VERIFY off, -DUSE_FORCE_WIDEMUL_INT128_STRUCT), does the 9x58 struct p521_fe_mul_inner (p521/src/curves/secp521r1_field_mul.h:157-263) keep the secp256k1_u128_accum_mul carry compare branchless or lower it to conditional branches, and how many at each level?"
-    why: "avr-gcc 7.3.0 lowers each accum_mul carry compare to call __cmpdi2 plus breq/brsh (130 branches at -O1/-O2/-O3); FND-150889 reports clang 21.1 --target=avr only for p521_fe_impl_normalize and p521_scalar_is_zero, and FND-225074 only for p521_u64_subb, so the clang AVR 9x58 mul_inner lowering is not reported."
+  - title: "Does or1k-elf-gcc 13.2.0 keep the 9x58 p521_fe_mul_inner carry branches at -O0 and -Og?"
+    question: "With or1k-elf-gcc 13.2.0 at -O0 and -Og (VERIFY off, -DUSE_FORCE_WIDEMUL_INT128_STRUCT), does the 9x58 struct p521_fe_mul_inner (p521/src/curves/secp521r1_field_mul.h, lines 157-263) emit the same 64-bit carry compare branches as at -O1/-O2/-O3, and how many conditional branches in the function body at each level?"
+    why: "This record measured 130 branches for avr-gcc 7.3.0 and 758 at -O2 for or1k-elf-gcc 13.2.0 on the same probe; no record names the or1k-elf-gcc 13.2.0 9x58 p521_fe_mul_inner at -O0 or -Og, and FND-122454 showed -O0/-Og behavior differs for p521_scalar_cond_negate on another compiler."
     targets: ["IMP-ext-libsecp521r1", "COD-ext-libsecp521r1-field-safegcd"]
     severity_guess: low
 ---
