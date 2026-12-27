@@ -94,7 +94,7 @@ evidence: >-
   comparison. The other branches in the body come from inlined helper code
   (p521_gej_add_ge, word loops, scalar carries) and are not part of this claim.
   Evidence file findings/FND-293607/evidence/or1k-ecmult-gen.txt records
-  commands, versions, counts and verbatim bodies; the seven .s files named there
+  commands, versions, counts and verbatim bodies; the six .s files named there
   are stored beside it.
 evidence_receipts:
   - claim: "p521_ecmult_gen (ecmult_gen_impl.h:47-112) derives sign and abs at L81-82 and scans COMB_POINTS rows at L86-88 with p521_ge_storage_cmov(..., index == abs); group_impl.h:858-861 forwards the flag to p521_fe_storage_cmov at field_21x25_impl.h:312-323."
@@ -288,5 +288,6 @@ EXHAUSTIVE_TEST_ORDER, the cited lines and -O1..-Os.
 
 findings/FND-293607/evidence/or1k-ecmult-gen.txt holds commands, versions,
 counts and verbatim bodies; the .s files eg_or1k_def_O2.s, eg_or1k_def_Os.s,
-eg_or1k_mcmov_O2.s, eg_or1k_s9x58_O2.s, eg_gcc13_O2.s, eg_clang18_O2.s and
-eg_sh_m2a_O2.s sit beside it.
+eg_or1k_mcmov_O2.s, eg_gcc13_O2.s, eg_clang18_O2.s and eg_sh_m2a_O2.s sit
+beside it (the 9x58 counts are in the text; its .s file exceeds the
+262144-byte file cap and is not stored).
