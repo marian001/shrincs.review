@@ -1,0 +1,1019 @@
+FND-296411 evidence: clang-18 18.1.3 --target=avr p521_scalar_set_b66_seckey (scalar_impl.h:230)
+Compile-only (-S) assembly audit; nothing was linked or executed.
+
+Source: rbitcoin-org/libsecp521r1 commit 5576d1da62415864b2046e0e208ad63f89d95258
+Pinned blobs verified with git hash-object on the pinned tree:
+  p521/src/scalar_impl.h 8278df4baf268279963cdadd4825db7f699ccb2d
+  p521/src/scalar.h      164c97e260fc3186ec65b413963686a74d06971b
+  (also read: p521/src/p521_impl.h 96863a2cd061c76388cd4fe181b1edc6cbefa648,
+   p521/src/ctime_tests.c ae2df246c225fc0d39776ca1858ed25c598b32b4,
+   p521/README.md 7a31248104e815790ffd60f8a6753c8530e94a42)
+
+Compiler versions (--version):
+  Ubuntu clang version 18.1.3 (1ubuntu1)   [target: x86_64-pc-linux-gnu; driver accepts --target=avr]
+  avr-gcc (GCC) 7.3.0
+  gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+  msp430-elf-gcc (Mitto Systems Limited - msp430-gcc 9.3.1.11) 9.3.1
+  or1k-elf-gcc (GCC 13.2.0-6ubuntu1 Debian 1.0.6) 13.2.0
+  sh-elf-gcc (GCC 13.2.0-3ubuntu1 Debian 8ubuntu1) 13.2.0
+  sh4-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0
+
+Probe translation unit (findings/FND-296411/evidence/probe_pair.c, sha256 a2b99aa5468ba8f712cd...):
+  #include "field.h"
+  #include "field_impl.h"
+  #include "scalar.h"
+  #include "scalar_impl.h"
+  __attribute__((noinline)) void f_sb66(p521_scalar *r, const unsigned char *bin, int *ov) { p521_scalar_set_b66(r, bin, ov); }
+  __attribute__((noinline)) int f_seck(p521_scalar *r, const unsigned char *bin) { return p521_scalar_set_b66_seckey(r, bin); }
+
+Include paths for GCC cross compilers (-isystem shim):
+  -I<src>/p521/src -I<src>/src -isystem <shim>
+  shim holds declarative-only freestanding declarations: limits.h, stddef.h, stdint.h (#include <stdint-gcc.h>), stdio.h, stdlib.h, string.h (memcpy/memset/memcmp/strlen/memmove).
+Include paths for clang-18:
+  -I<src>/p521/src -I<src>/src -nostdinc -isystem /usr/lib/llvm-18/lib/clang/18/include -isystem <cshim>
+  (cshim = the same freestanding string/stdio/stdlib/limits/stddef shim; clang resource headers provide stdint.h)
+Backend selection on clang --target=avr -mmcu=atmega328p|atmega2560: clang defines neither __SIZEOF_INT128__ nor UINT128_MAX and
+__SIZEOF_POINTER__=2, so src/util.h:330-344 selects SECP256K1_WIDEMUL_INT64, i.e. the default 21x25 field backend and modinv32.
+VERIFY is off and EXHAUSTIVE_TEST_ORDER is not defined in every build below.
+
+Commands (run from the probe directory; -S compile only):
+  clang-18 --target=avr -mmcu=atmega328p -O1 -S -o P_cavr_atmega328p_O1.s probe_pair.c <CINC>
+  clang-18 --target=avr -mmcu=atmega328p -O2 -S -o P_cavr_atmega328p_O2.s probe_pair.c <CINC>
+  clang-18 --target=avr -mmcu=atmega328p -O3 -S -o P_cavr_atmega328p_O3.s probe_pair.c <CINC>
+  clang-18 --target=avr -mmcu=atmega328p -Os -S -o P_cavr_atmega328p_Os.s probe_pair.c <CINC>
+  (same four with -mmcu=atmega2560)
+  avr-gcc -mmcu=atmega328p -O1|-O2|-O3|-Os -S ... (control)
+  gcc-13 -O2 -S ... ; gcc-13 -m32 -O2 -S ... (controls)
+  clang-18 --target=x86_64-linux-gnu -O2 -S ... (control)
+  msp430-elf-gcc -mmcu=msp430g2553 -O2 -S ... (control)
+  or1k-elf-gcc -O2 -S ... (control)
+  sh-elf-gcc -m2a -O2 -S ... ; sh-elf-gcc -m4 -O2 -S ... ; sh4-linux-gnu-gcc -O2 -S ... (controls)
+
+Branch counts in the f_seck body (conditional branches; branch mnemonics listed):
+  target/compiler                               -O1  -O2  -O3  -Os   secret line-230 branches
+  clang-18 --target=avr -mmcu=atmega328p          4    2    2    4    2 in every build
+  clang-18 --target=avr -mmcu=atmega2560          4    2    2    4    2 in every build
+    -O1/-Os: brlo, brne, breq, brsh  (brlo/brsh = public limb-loop latches; brne/breq = validity)
+    -O2/-O3: brne, breq              (both validity)
+  avr-gcc 7.3.0 -mmcu=atmega328p                  5    4    2    5    branches on the same tests (2 at -O2/-O3; open FND-295882)
+  gcc-13 13.3.0 x86-64                            -    3    -    -    0 (two loop latches + stack canary)
+  gcc-13 13.3.0 -m32 (i686, 21x25)                -    3    -    -    0 (two loop latches + stack canary)
+  clang-18 18.1.3 x86-64                          -    0    -    -    0
+  msp430-elf-gcc 9.3.1.11 (atmega-like 16-bit)    -    0    -    -    0
+  or1k-elf-gcc 13.2.0                             -    6    -    -    branches (open FND-294426)
+  sh-elf-gcc 13.2.0 -m2a / -m4                    -    2/2  -    -    0 (public dt loop latches)
+  sh4-linux-gnu-gcc 13.3.0                        -    3    -    -    0 (two loop latches + stack canary)
+
+Secret-branch attribution at -O2 (clang-18 18.1.3 --target=avr -mmcu=atmega328p, body f_seck lines 0-537):
+  Branch 1: after the 9-limb OR of the returned scalar is folded to 32 bits in r22:r23:r24:r25,
+  cp r22,r1; cpc r23,r1; ldi r22,0; ldi r23,0; cpc r24,r22; cpc r25,r23; ldi r24,1; brne .LBB2_2;
+  mov r24,r1 -> r24 = (acc32 != 0) = !p521_scalar_is_zero(r). This is the inlined p521_scalar_is_zero
+  (scalar_impl.h:486-494) result of the scalar returned from p521_scalar_set_b66, tested by branch.
+  Branch 2: ldd r22,Y+61; ldd r23,Y+62; cp r22,r1; cpc r23,r1; breq .LBB2_4; mov r18,r1 -> r18 = (overflow == 0)
+  on the int overflow out-parameter (2 bytes on AVR) written by the call p521_scalar_set_b66 at line 229.
+  Join: and r18,r24 -> valid = (int)(!overflow) & (int)(!p521_scalar_is_zero(r)) at scalar_impl.h:230.
+  At -O1 and -Os the same two tests are brne on the acc32 OR and breq on the 2-byte overflow value; the other
+  two branches are the public limb-copy latches cpi r16,8 / cpi r18,8 (brlo and brsh) with a constant bound 8.
+  At -O3 the two validity branches remain and no loop latch survives (unrolled).
+
+Full-library confirmation (p521/src/secp521r1.c, -DUSE_FORCE_WIDEMUL_INT64 -DECMULT_WINDOW_SIZE=4 -DCOMB_BLOCKS=11 -DCOMB_TEETH=5):
+  clang-18 --target=avr -mmcu=atmega328p -Os: p521_scalar_set_b66_seckey is emitted as its own symbol with 4 branches:
+    brlo .LBB35_1; brne .LBB35_4; breq .LBB35_6; brsh .LBB35_8  (same shape as the probe -Os body; 2 secret).
+  At -O1/-O2/-O3 the static function is inlined into its callers in this translation unit (no separate symbol is emitted).
+
+================ VERBATIM f_seck body: clang-18 --target=avr -mmcu=atmega328p -O2 ================
+; %bb.0:
+	push	r2
+	push	r3
+	push	r4
+	push	r5
+	push	r6
+	push	r7
+	push	r8
+	push	r9
+	push	r10
+	push	r11
+	push	r12
+	push	r13
+	push	r14
+	push	r15
+	push	r16
+	push	r17
+	push	r28
+	push	r29
+	in	r28, 61
+	in	r29, 62
+	subi	r28, 64
+	sbci	r29, 0
+	in	r0, 63
+	cli
+	out	62, r29
+	out	63, r0
+	out	61, r28
+	movw	r16, r24
+	ldi	r24, 0
+	ldi	r25, 0
+	std	Y+62, r25
+	std	Y+61, r24
+	movw	r20, r28
+	subi	r20, 195
+	sbci	r21, 255
+	movw	r24, r16
+	call	p521_scalar_set_b66
+	movw	r30, r16
+	ldd	r24, Z+2
+	ldd	r25, Z+3
+	ldd	r18, Z+10
+	ldd	r19, Z+11
+	std	Y+58, r19                       ; 2-byte Folded Spill
+	std	Y+57, r18                       ; 2-byte Folded Spill
+	std	Y+60, r25                       ; 2-byte Folded Spill
+	std	Y+59, r24                       ; 2-byte Folded Spill
+	or	r18, r24
+	or	r19, r25
+	ldd	r24, Z+18
+	ldd	r25, Z+19
+	std	Y+56, r25                       ; 2-byte Folded Spill
+	std	Y+55, r24                       ; 2-byte Folded Spill
+	or	r18, r24
+	or	r19, r25
+	ldd	r24, Z+26
+	ldd	r25, Z+27
+	std	Y+52, r25                       ; 2-byte Folded Spill
+	std	Y+51, r24                       ; 2-byte Folded Spill
+	or	r18, r24
+	or	r19, r25
+	ldd	r24, Z+34
+	ldd	r25, Z+35
+	std	Y+46, r25                       ; 2-byte Folded Spill
+	std	Y+45, r24                       ; 2-byte Folded Spill
+	or	r18, r24
+	or	r19, r25
+	ldd	r24, Z+42
+	ldd	r25, Z+43
+	std	Y+40, r25                       ; 2-byte Folded Spill
+	std	Y+39, r24                       ; 2-byte Folded Spill
+	or	r18, r24
+	or	r19, r25
+	ldd	r24, Z+50
+	ldd	r25, Z+51
+	std	Y+30, r25                       ; 2-byte Folded Spill
+	std	Y+29, r24                       ; 2-byte Folded Spill
+	or	r18, r24
+	or	r19, r25
+	ldd	r24, Z+58
+	ldd	r25, Z+59
+	movw	r20, r30
+	std	Y+22, r25                       ; 2-byte Folded Spill
+	std	Y+21, r24                       ; 2-byte Folded Spill
+	or	r18, r24
+	or	r19, r25
+	std	Y+34, r17                       ; 2-byte Folded Spill
+	std	Y+33, r16                       ; 2-byte Folded Spill
+	subi	r16, 192
+	sbci	r17, 255
+	std	Y+6, r17                        ; 2-byte Folded Spill
+	std	Y+5, r16                        ; 2-byte Folded Spill
+	movw	r30, r16
+	ldd	r24, Z+2
+	ldd	r25, Z+3
+	std	Y+14, r25                       ; 2-byte Folded Spill
+	std	Y+13, r24                       ; 2-byte Folded Spill
+	or	r18, r24
+	or	r19, r25
+	movw	r30, r20
+	ldd	r20, Z+6
+	ldd	r21, Z+7
+	ldd	r24, Z+14
+	ldd	r25, Z+15
+	std	Y+50, r25                       ; 2-byte Folded Spill
+	std	Y+49, r24                       ; 2-byte Folded Spill
+	std	Y+54, r21                       ; 2-byte Folded Spill
+	std	Y+53, r20                       ; 2-byte Folded Spill
+	or	r24, r20
+	or	r25, r21
+	ldd	r20, Z+22
+	ldd	r21, Z+23
+	std	Y+44, r21                       ; 2-byte Folded Spill
+	std	Y+43, r20                       ; 2-byte Folded Spill
+	or	r24, r20
+	or	r25, r21
+	ldd	r20, Z+30
+	ldd	r21, Z+31
+	std	Y+38, r21                       ; 2-byte Folded Spill
+	std	Y+37, r20                       ; 2-byte Folded Spill
+	or	r24, r20
+	or	r25, r21
+	ldd	r20, Z+38
+	ldd	r21, Z+39
+	std	Y+28, r21                       ; 2-byte Folded Spill
+	std	Y+27, r20                       ; 2-byte Folded Spill
+	or	r24, r20
+	or	r25, r21
+	ldd	r20, Z+46
+	ldd	r21, Z+47
+	std	Y+20, r21                       ; 2-byte Folded Spill
+	std	Y+19, r20                       ; 2-byte Folded Spill
+	or	r24, r20
+	or	r25, r21
+	ldd	r20, Z+54
+	ldd	r21, Z+55
+	std	Y+12, r21                       ; 2-byte Folded Spill
+	std	Y+11, r20                       ; 2-byte Folded Spill
+	or	r24, r20
+	or	r25, r21
+	ldd	r20, Z+62
+	ldd	r21, Z+63
+	movw	r22, r30
+	std	Y+2, r21                        ; 2-byte Folded Spill
+	std	Y+1, r20                        ; 2-byte Folded Spill
+	or	r24, r20
+	or	r25, r21
+	movw	r30, r16
+	ldd	r26, Z+6
+	ldd	r27, Z+7
+	or	r24, r26
+	or	r25, r27
+	or	r24, r18
+	or	r25, r19
+	movw	r30, r22
+	ld	r20, Z
+	ldd	r21, Z+1
+	ldd	r18, Z+8
+	ldd	r19, Z+9
+	std	Y+42, r19                       ; 2-byte Folded Spill
+	std	Y+41, r18                       ; 2-byte Folded Spill
+	std	Y+48, r21                       ; 2-byte Folded Spill
+	std	Y+47, r20                       ; 2-byte Folded Spill
+	or	r18, r20
+	or	r19, r21
+	ldd	r20, Z+16
+	ldd	r21, Z+17
+	std	Y+36, r21                       ; 2-byte Folded Spill
+	std	Y+35, r20                       ; 2-byte Folded Spill
+	or	r18, r20
+	or	r19, r21
+	ldd	r20, Z+24
+	ldd	r21, Z+25
+	std	Y+26, r21                       ; 2-byte Folded Spill
+	std	Y+25, r20                       ; 2-byte Folded Spill
+	or	r18, r20
+	or	r19, r21
+	ldd	r20, Z+32
+	ldd	r21, Z+33
+	std	Y+18, r21                       ; 2-byte Folded Spill
+	std	Y+17, r20                       ; 2-byte Folded Spill
+	or	r18, r20
+	or	r19, r21
+	ldd	r20, Z+40
+	ldd	r21, Z+41
+	std	Y+10, r21                       ; 2-byte Folded Spill
+	std	Y+9, r20                        ; 2-byte Folded Spill
+	or	r18, r20
+	or	r19, r21
+	ldd	r12, Z+48
+	ldd	r13, Z+49
+	or	r18, r12
+	or	r19, r13
+	ldd	r14, Z+56
+	ldd	r15, Z+57
+	movw	r20, r30
+	or	r18, r14
+	or	r19, r15
+	movw	r30, r16
+	ld	r6, Z
+	ldd	r7, Z+1
+	or	r18, r6
+	or	r19, r7
+	movw	r30, r20
+	ldd	r20, Z+4
+	ldd	r21, Z+5
+	ldd	r22, Z+12
+	ldd	r23, Z+13
+	std	Y+24, r23                       ; 2-byte Folded Spill
+	std	Y+23, r22                       ; 2-byte Folded Spill
+	std	Y+32, r21                       ; 2-byte Folded Spill
+	std	Y+31, r20                       ; 2-byte Folded Spill
+	or	r22, r20
+	or	r23, r21
+	ldd	r20, Z+20
+	ldd	r21, Z+21
+	std	Y+16, r21                       ; 2-byte Folded Spill
+	std	Y+15, r20                       ; 2-byte Folded Spill
+	or	r22, r20
+	or	r23, r21
+	ldd	r20, Z+28
+	ldd	r21, Z+29
+	std	Y+8, r21                        ; 2-byte Folded Spill
+	std	Y+7, r20                        ; 2-byte Folded Spill
+	or	r22, r20
+	or	r23, r21
+	ldd	r20, Z+36
+	ldd	r21, Z+37
+	or	r22, r20
+	or	r23, r21
+	ldd	r10, Z+44
+	ldd	r11, Z+45
+	or	r22, r10
+	or	r23, r11
+	ldd	r4, Z+52
+	ldd	r5, Z+53
+	or	r22, r4
+	or	r23, r5
+	ldd	r2, Z+60
+	ldd	r3, Z+61
+	or	r22, r2
+	or	r23, r3
+	movw	r30, r16
+	ldd	r8, Z+4
+	ldd	r9, Z+5
+	or	r22, r8
+	or	r23, r9
+	or	r22, r18
+	or	r23, r19
+	ldi	r18, 1
+	cp	r22, r1
+	cpc	r23, r1
+	ldi	r22, 0
+	ldi	r23, 0
+	cpc	r24, r22
+	cpc	r25, r23
+	ldi	r24, 1
+	brne	.LBB2_2
+; %bb.1:
+	mov	r24, r1
+.LBB2_2:
+	ldd	r22, Y+61
+	ldd	r23, Y+62
+	cp	r22, r1
+	cpc	r23, r1
+	breq	.LBB2_4
+; %bb.3:
+	mov	r18, r1
+.LBB2_4:
+	and	r18, r24
+	clr	r19
+	std	Y+4, r19                        ; 2-byte Folded Spill
+	std	Y+3, r18                        ; 2-byte Folded Spill
+	ldi	r24, 1
+	ldi	r25, 0
+	eor	r24, r18
+	eor	r25, r19
+	in	r0, 63
+	adiw	r28, 1
+	std	Y+63, r25
+	std	Y+62, r24
+	sbiw	r28, 1
+	out	63, r0
+	in	r0, 63
+	adiw	r28, 1
+	ldd	r18, Y+62
+	ldd	r19, Y+63
+	sbiw	r28, 1
+	out	63, r0
+	movw	r22, r18
+	lsl	r23
+	sbc	r23, r23
+	mov	r22, r23
+	mov	r24, r23
+	lsl	r24
+	sbc	r24, r24
+	mov	r25, r24
+	subi	r18, 1
+	sbci	r19, 0
+	sbci	r22, 0
+	sbci	r23, 0
+	movw	r16, r24
+	sbci	r16, 0
+	sbci	r17, 0
+	sbci	r24, 0
+	sbci	r25, 0
+	and	r26, r24
+	and	r27, r25
+	ldd	r30, Y+5                        ; 2-byte Folded Reload
+	ldd	r31, Y+6                        ; 2-byte Folded Reload
+	std	Z+7, r27
+	std	Z+6, r26
+	and	r8, r16
+	and	r9, r17
+	std	Z+5, r9
+	std	Z+4, r8
+	ldd	r26, Y+13                       ; 2-byte Folded Reload
+	ldd	r27, Y+14                       ; 2-byte Folded Reload
+	and	r26, r22
+	and	r27, r23
+	std	Z+3, r27
+	std	Z+2, r26
+	and	r6, r18
+	and	r7, r19
+	std	Z+1, r7
+	st	Z, r6
+	ldd	r26, Y+1                        ; 2-byte Folded Reload
+	ldd	r27, Y+2                        ; 2-byte Folded Reload
+	and	r26, r24
+	and	r27, r25
+	ldd	r30, Y+33                       ; 2-byte Folded Reload
+	ldd	r31, Y+34                       ; 2-byte Folded Reload
+	std	Z+63, r27
+	std	Z+62, r26
+	and	r2, r16
+	and	r3, r17
+	std	Z+61, r3
+	std	Z+60, r2
+	ldd	r26, Y+21                       ; 2-byte Folded Reload
+	ldd	r27, Y+22                       ; 2-byte Folded Reload
+	and	r26, r22
+	and	r27, r23
+	std	Z+59, r27
+	std	Z+58, r26
+	and	r14, r18
+	and	r15, r19
+	std	Z+57, r15
+	std	Z+56, r14
+	ldd	r26, Y+11                       ; 2-byte Folded Reload
+	ldd	r27, Y+12                       ; 2-byte Folded Reload
+	and	r26, r24
+	and	r27, r25
+	std	Z+55, r27
+	std	Z+54, r26
+	and	r4, r16
+	and	r5, r17
+	std	Z+53, r5
+	std	Z+52, r4
+	ldd	r26, Y+29                       ; 2-byte Folded Reload
+	ldd	r27, Y+30                       ; 2-byte Folded Reload
+	and	r26, r22
+	and	r27, r23
+	std	Z+51, r27
+	std	Z+50, r26
+	and	r12, r18
+	and	r13, r19
+	std	Z+49, r13
+	std	Z+48, r12
+	ldd	r26, Y+19                       ; 2-byte Folded Reload
+	ldd	r27, Y+20                       ; 2-byte Folded Reload
+	and	r26, r24
+	and	r27, r25
+	std	Z+47, r27
+	std	Z+46, r26
+	and	r10, r16
+	and	r11, r17
+	std	Z+45, r11
+	std	Z+44, r10
+	ldd	r26, Y+39                       ; 2-byte Folded Reload
+	ldd	r27, Y+40                       ; 2-byte Folded Reload
+	and	r26, r22
+	and	r27, r23
+	std	Z+43, r27
+	std	Z+42, r26
+	ldd	r26, Y+9                        ; 2-byte Folded Reload
+	ldd	r27, Y+10                       ; 2-byte Folded Reload
+	and	r26, r18
+	and	r27, r19
+	std	Z+41, r27
+	std	Z+40, r26
+	ldd	r26, Y+27                       ; 2-byte Folded Reload
+	ldd	r27, Y+28                       ; 2-byte Folded Reload
+	and	r26, r24
+	and	r27, r25
+	std	Z+39, r27
+	std	Z+38, r26
+	and	r20, r16
+	and	r21, r17
+	std	Z+37, r21
+	std	Z+36, r20
+	ldd	r20, Y+45                       ; 2-byte Folded Reload
+	ldd	r21, Y+46                       ; 2-byte Folded Reload
+	and	r20, r22
+	and	r21, r23
+	std	Z+35, r21
+	std	Z+34, r20
+	ldd	r20, Y+17                       ; 2-byte Folded Reload
+	ldd	r21, Y+18                       ; 2-byte Folded Reload
+	and	r20, r18
+	and	r21, r19
+	std	Z+33, r21
+	std	Z+32, r20
+	ldd	r20, Y+37                       ; 2-byte Folded Reload
+	ldd	r21, Y+38                       ; 2-byte Folded Reload
+	and	r20, r24
+	and	r21, r25
+	std	Z+31, r21
+	std	Z+30, r20
+	ldd	r20, Y+7                        ; 2-byte Folded Reload
+	ldd	r21, Y+8                        ; 2-byte Folded Reload
+	and	r20, r16
+	and	r21, r17
+	std	Z+29, r21
+	std	Z+28, r20
+	ldd	r20, Y+51                       ; 2-byte Folded Reload
+	ldd	r21, Y+52                       ; 2-byte Folded Reload
+	and	r20, r22
+	and	r21, r23
+	std	Z+27, r21
+	std	Z+26, r20
+	ldd	r20, Y+25                       ; 2-byte Folded Reload
+	ldd	r21, Y+26                       ; 2-byte Folded Reload
+	and	r20, r18
+	and	r21, r19
+	std	Z+25, r21
+	std	Z+24, r20
+	ldd	r20, Y+43                       ; 2-byte Folded Reload
+	ldd	r21, Y+44                       ; 2-byte Folded Reload
+	and	r20, r24
+	and	r21, r25
+	std	Z+23, r21
+	std	Z+22, r20
+	ldd	r20, Y+15                       ; 2-byte Folded Reload
+	ldd	r21, Y+16                       ; 2-byte Folded Reload
+	and	r20, r16
+	and	r21, r17
+	std	Z+21, r21
+	std	Z+20, r20
+	ldd	r20, Y+55                       ; 2-byte Folded Reload
+	ldd	r21, Y+56                       ; 2-byte Folded Reload
+	and	r20, r22
+	and	r21, r23
+	std	Z+19, r21
+	std	Z+18, r20
+	ldd	r20, Y+35                       ; 2-byte Folded Reload
+	ldd	r21, Y+36                       ; 2-byte Folded Reload
+	and	r20, r18
+	and	r21, r19
+	std	Z+17, r21
+	std	Z+16, r20
+	ldd	r20, Y+49                       ; 2-byte Folded Reload
+	ldd	r21, Y+50                       ; 2-byte Folded Reload
+	and	r20, r24
+	and	r21, r25
+	std	Z+15, r21
+	std	Z+14, r20
+	ldd	r20, Y+23                       ; 2-byte Folded Reload
+	ldd	r21, Y+24                       ; 2-byte Folded Reload
+	and	r20, r16
+	and	r21, r17
+	std	Z+13, r21
+	std	Z+12, r20
+	ldd	r20, Y+57                       ; 2-byte Folded Reload
+	ldd	r21, Y+58                       ; 2-byte Folded Reload
+	and	r20, r22
+	and	r21, r23
+	std	Z+11, r21
+	std	Z+10, r20
+	ldd	r20, Y+41                       ; 2-byte Folded Reload
+	ldd	r21, Y+42                       ; 2-byte Folded Reload
+	and	r20, r18
+	and	r21, r19
+	std	Z+9, r21
+	std	Z+8, r20
+	ldd	r20, Y+53                       ; 2-byte Folded Reload
+	ldd	r21, Y+54                       ; 2-byte Folded Reload
+	and	r24, r20
+	and	r25, r21
+	std	Z+7, r25
+	std	Z+6, r24
+	ldd	r24, Y+31                       ; 2-byte Folded Reload
+	ldd	r25, Y+32                       ; 2-byte Folded Reload
+	and	r16, r24
+	and	r17, r25
+	std	Z+5, r17
+	std	Z+4, r16
+	ldd	r24, Y+59                       ; 2-byte Folded Reload
+	ldd	r25, Y+60                       ; 2-byte Folded Reload
+	and	r22, r24
+	and	r23, r25
+	std	Z+3, r23
+	std	Z+2, r22
+	ldd	r24, Y+47                       ; 2-byte Folded Reload
+	ldd	r25, Y+48                       ; 2-byte Folded Reload
+	and	r18, r24
+	and	r19, r25
+	std	Z+1, r19
+	st	Z, r18
+	ldd	r24, Y+3                        ; 2-byte Folded Reload
+	ldd	r25, Y+4                        ; 2-byte Folded Reload
+	subi	r28, 192
+	sbci	r29, 255
+	in	r0, 63
+	cli
+	out	62, r29
+	out	63, r0
+	out	61, r28
+	pop	r29
+	pop	r28
+	pop	r17
+	pop	r16
+	pop	r15
+	pop	r14
+	pop	r13
+	pop	r12
+	pop	r11
+	pop	r10
+	pop	r9
+	pop	r8
+	pop	r7
+	pop	r6
+	pop	r5
+	pop	r4
+	pop	r3
+	pop	r2
+	ret
+.Lfunc_end2:
+	
+================ VERBATIM f_seck body: clang-18 --target=avr -mmcu=atmega328p -O1 ================
+; %bb.0:
+	push	r8
+	push	r9
+	push	r10
+	push	r11
+	push	r12
+	push	r13
+	push	r14
+	push	r15
+	push	r16
+	push	r17
+	push	r28
+	push	r29
+	in	r28, 61
+	in	r29, 62
+	sbiw	r28, 4
+	in	r0, 63
+	cli
+	out	62, r29
+	out	63, r0
+	out	61, r28
+	movw	r14, r24
+	ldi	r16, 0
+	ldi	r17, 0
+	std	Y+2, r17
+	std	Y+1, r16
+	movw	r20, r28
+	subi	r20, 255
+	sbci	r21, 255
+	call	p521_scalar_set_b66
+	ldd	r24, Y+1
+	ldd	r25, Y+2
+	movw	r20, r16
+	movw	r22, r20
+	movw	r12, r20
+	movw	r18, r20
+	movw	r8, r20
+	movw	r26, r16
+.LBB2_1:                                ; =>This Inner Loop Header: Depth=1
+	movw	r30, r16
+	lsl	r30
+	rol	r31
+	lsl	r30
+	rol	r31
+	lsl	r30
+	rol	r31
+	add	r30, r14
+	adc	r31, r15
+	ldd	r10, Z+6
+	ldd	r11, Z+7
+	or	r20, r10
+	or	r21, r11
+	ldd	r10, Z+4
+	ldd	r11, Z+5
+	or	r18, r10
+	or	r19, r11
+	ldd	r10, Z+2
+	ldd	r11, Z+3
+	or	r12, r10
+	or	r13, r11
+	ld	r10, Z
+	ldd	r11, Z+1
+	or	r22, r10
+	or	r23, r11
+	adiw	r26, 1
+	cpi	r16, 8
+	cpc	r17, r1
+	movw	r16, r26
+	brlo	.LBB2_1
+; %bb.2:
+	or	r20, r12
+	or	r21, r13
+	or	r18, r22
+	or	r19, r23
+	ldi	r22, 1
+	cp	r18, r1
+	cpc	r19, r1
+	movw	r30, r8
+	cpc	r20, r30
+	cpc	r21, r31
+	ldi	r18, 1
+	brne	.LBB2_4
+; %bb.3:
+	mov	r18, r1
+.LBB2_4:
+	cp	r24, r1
+	cpc	r25, r1
+	breq	.LBB2_6
+; %bb.5:
+	mov	r22, r1
+.LBB2_6:
+	and	r22, r18
+	mov	r10, r22
+	clr	r11
+	ldi	r18, 1
+	ldi	r19, 0
+	eor	r18, r10
+	eor	r19, r11
+	std	Y+4, r19
+	std	Y+3, r18
+	ldd	r24, Y+3
+	ldd	r25, Y+4
+	movw	r20, r24
+	lsl	r21
+	sbc	r21, r21
+	mov	r20, r21
+	mov	r22, r21
+	lsl	r22
+	sbc	r22, r22
+	mov	r23, r22
+	subi	r24, 1
+	sbci	r25, 0
+	sbci	r20, 0
+	sbci	r21, 0
+	movw	r16, r22
+	sbci	r16, 0
+	sbci	r17, 0
+	sbci	r22, 0
+	sbci	r23, 0
+	movw	r26, r30
+.LBB2_7:                                ; =>This Inner Loop Header: Depth=1
+	movw	r18, r30
+	lsl	r30
+	rol	r31
+	lsl	r30
+	rol	r31
+	lsl	r30
+	rol	r31
+	add	r30, r14
+	adc	r31, r15
+	ldd	r12, Z+4
+	ldd	r13, Z+5
+	and	r12, r16
+	and	r13, r17
+	std	Z+5, r13
+	std	Z+4, r12
+	ldd	r12, Z+6
+	ldd	r13, Z+7
+	and	r12, r22
+	and	r13, r23
+	std	Z+7, r13
+	std	Z+6, r12
+	ld	r12, Z
+	ldd	r13, Z+1
+	and	r12, r24
+	and	r13, r25
+	std	Z+1, r13
+	st	Z, r12
+	ldd	r12, Z+2
+	ldd	r13, Z+3
+	and	r12, r20
+	and	r13, r21
+	std	Z+3, r13
+	std	Z+2, r12
+	adiw	r26, 1
+	cpi	r18, 8
+	cpc	r19, r1
+	movw	r30, r26
+	brsh	.LBB2_8
+	rjmp	.LBB2_7
+.LBB2_8:
+	movw	r24, r10
+	adiw	r28, 4
+	in	r0, 63
+	cli
+	out	62, r29
+	out	63, r0
+	out	61, r28
+	pop	r29
+	pop	r28
+	pop	r17
+	pop	r16
+	pop	r15
+	pop	r14
+	pop	r13
+	pop	r12
+	pop	r11
+	pop	r10
+	pop	r9
+	pop	r8
+	ret
+.Lfunc_end2:
+	
+================ VERBATIM f_seck body: clang-18 --target=avr -mmcu=atmega328p -Os ================
+; %bb.0:
+	push	r8
+	push	r9
+	push	r10
+	push	r11
+	push	r12
+	push	r13
+	push	r14
+	push	r15
+	push	r16
+	push	r17
+	push	r28
+	push	r29
+	in	r28, 61
+	in	r29, 62
+	sbiw	r28, 4
+	in	r0, 63
+	cli
+	out	62, r29
+	out	63, r0
+	out	61, r28
+	movw	r14, r24
+	ldi	r16, 0
+	ldi	r17, 0
+	std	Y+2, r17
+	std	Y+1, r16
+	movw	r20, r28
+	subi	r20, 255
+	sbci	r21, 255
+	call	p521_scalar_set_b66
+	ldd	r24, Y+1
+	ldd	r25, Y+2
+	movw	r20, r16
+	movw	r22, r20
+	movw	r12, r20
+	movw	r18, r20
+	movw	r8, r20
+	movw	r26, r16
+.LBB2_1:                                ; =>This Inner Loop Header: Depth=1
+	movw	r30, r16
+	lsl	r30
+	rol	r31
+	lsl	r30
+	rol	r31
+	lsl	r30
+	rol	r31
+	add	r30, r14
+	adc	r31, r15
+	ldd	r10, Z+6
+	ldd	r11, Z+7
+	or	r20, r10
+	or	r21, r11
+	ldd	r10, Z+4
+	ldd	r11, Z+5
+	or	r18, r10
+	or	r19, r11
+	ldd	r10, Z+2
+	ldd	r11, Z+3
+	or	r12, r10
+	or	r13, r11
+	ld	r10, Z
+	ldd	r11, Z+1
+	or	r22, r10
+	or	r23, r11
+	adiw	r26, 1
+	cpi	r16, 8
+	cpc	r17, r1
+	movw	r16, r26
+	brlo	.LBB2_1
+; %bb.2:
+	or	r20, r12
+	or	r21, r13
+	or	r18, r22
+	or	r19, r23
+	ldi	r22, 1
+	cp	r18, r1
+	cpc	r19, r1
+	movw	r30, r8
+	cpc	r20, r30
+	cpc	r21, r31
+	ldi	r18, 1
+	brne	.LBB2_4
+; %bb.3:
+	mov	r18, r1
+.LBB2_4:
+	cp	r24, r1
+	cpc	r25, r1
+	breq	.LBB2_6
+; %bb.5:
+	mov	r22, r1
+.LBB2_6:
+	and	r22, r18
+	mov	r10, r22
+	clr	r11
+	ldi	r18, 1
+	ldi	r19, 0
+	eor	r18, r10
+	eor	r19, r11
+	std	Y+4, r19
+	std	Y+3, r18
+	ldd	r24, Y+3
+	ldd	r25, Y+4
+	movw	r20, r24
+	lsl	r21
+	sbc	r21, r21
+	mov	r20, r21
+	mov	r22, r21
+	lsl	r22
+	sbc	r22, r22
+	mov	r23, r22
+	subi	r24, 1
+	sbci	r25, 0
+	sbci	r20, 0
+	sbci	r21, 0
+	movw	r16, r22
+	sbci	r16, 0
+	sbci	r17, 0
+	sbci	r22, 0
+	sbci	r23, 0
+	movw	r26, r30
+.LBB2_7:                                ; =>This Inner Loop Header: Depth=1
+	movw	r18, r30
+	lsl	r30
+	rol	r31
+	lsl	r30
+	rol	r31
+	lsl	r30
+	rol	r31
+	add	r30, r14
+	adc	r31, r15
+	ldd	r12, Z+4
+	ldd	r13, Z+5
+	and	r12, r16
+	and	r13, r17
+	std	Z+5, r13
+	std	Z+4, r12
+	ldd	r12, Z+6
+	ldd	r13, Z+7
+	and	r12, r22
+	and	r13, r23
+	std	Z+7, r13
+	std	Z+6, r12
+	ld	r12, Z
+	ldd	r13, Z+1
+	and	r12, r24
+	and	r13, r25
+	std	Z+1, r13
+	st	Z, r12
+	ldd	r12, Z+2
+	ldd	r13, Z+3
+	and	r12, r20
+	and	r13, r21
+	std	Z+3, r13
+	std	Z+2, r12
+	adiw	r26, 1
+	cpi	r18, 8
+	cpc	r19, r1
+	movw	r30, r26
+	brsh	.LBB2_8
+	rjmp	.LBB2_7
+.LBB2_8:
+	movw	r24, r10
+	adiw	r28, 4
+	in	r0, 63
+	cli
+	out	62, r29
+	out	63, r0
+	out	61, r28
+	pop	r29
+	pop	r28
+	pop	r17
+	pop	r16
+	pop	r15
+	pop	r14
+	pop	r13
+	pop	r12
+	pop	r11
+	pop	r10
+	pop	r9
+	pop	r8
+	ret
+.Lfunc_end2:
+	
+================ CONTROL branch excerpts ================
+---- gcc-13 x86-64 -O2 f_seck (branches only)
+   orq	-16(%rdx), %rax | orq	-8(%rdx), %rax | cmpq	%rdx, %rcx | jne	.L26
+   movq	%rdx, (%rbx,%rax) | addq	$8, %rax | cmpq	$72, %rax | jne	.L27
+   jne	.L27 | movq	8(%rsp), %rax | subq	%fs:40, %rax | jne	.L34
+
+---- clang-18 x86-64 -O2 f_seck (branches only)
+
+---- sh-elf-gcc 13.2.0 -m2a -O2 f_seck (branches only)
+
+---- sh4-linux-gnu-gcc 13.3.0 -O2 f_seck (branches only)
+   mov.l	@(4,r1),r4 | add	#8,r1 | or	r0,r6 | bf/s	.L53
+   or	r2,r1 | mov.l	r3,@r4 | mov.l	r1,@(4,r4) | bf/s	.L54
+   cmp/eq	r1,r2 | mov	#0,r1 | mov	#0,r2 | bf/s	.L59
+
+---- or1k-elf-gcc 13.2.0 -O2 f_seck (branches only)
+   l.movhi	r19, hi(0) | l.lwz	r17, 0(r1) | l.sfeq	r17, r19 | l.bf	.L53
+   l.addi	r17, r17, 8 | l.sfne	r27, r17 | l.or	r19, r25, r19 | l.bf	.L45
+   l.or	r19, r19, r21 | l.movhi	r21, hi(0) | l.sfne	r19, r21 | l.bf	.L49
+   l.ori	r17, r0, 31 | l.sfne	r27, r21 | l.sra	r31, r27, r17 | l.bnf	.L50
+   l.movhi	r29, ha(.LANCHOR0) | l.sfne	r27, r21 | l.addi	r29, r29, lo(.LANCHOR0) | l.bf	.L51
+   l.sw	0(r3), r19 | l.sw	4(r3), r17 | l.sfne	r29, r21 | l.bf	.L46
+
+---- avr-gcc 7.3.0 -mmcu=atmega328p -O2 f_seck (branches only)
+   ldd r24,Y+3 | ldd r25,Y+4 | or r24,r25 | breq .L26
+   movw r14,r24 | cp r18,r30 | cpc r19,r31 | brne .L27
+   or r8,r9 | or r8,r10 | or r8,r11 | brne .L28
+   ldd r19,Y+27 | cp r18,r6 | cpc r19,r7 | breq .+2
+
