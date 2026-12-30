@@ -1,0 +1,254 @@
+FND-357638 evidence: clang-18 18.1.3 --target=s390x-linux-gnu p521_scalar_mul
+============================================================================
+
+Compiler: Ubuntu clang version 18.1.3 (1ubuntu1), Target: x86_64-pc-linux-gnu
+Linker: Ubuntu LLD 18.1.3 (for the freestanding emulation ELF)
+Emulator: qemu-s390x version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+Pin: PIN-EXT-ext-libsecp521r1 commit 5576d1da62415864b2046e0e208ad63f89d95258
+Blobs (git hash-object matched the pin): p521/src/scalar_impl.h 8278df4baf268279963cdadd4825db7f699ccb2d;
+p521/src/curves/secp521r1.h 76a696973965b6a16b1ebf3c4aab824aba6760aa; p521/README.md 7a31248104e815790ffd60f8a6753c8530e94a42;
+p521/src/p521_impl.h 96863a2cd061c76388cd4fe181b1edc6cbefa648; p521/src/ecmult_gen_impl.h (see pin list).
+Preprocessor: __SIZEOF_INT128__ 16, __ARCH__ 11, __s390x__ 1 -> native-int128 arm lines 32-35 / 60-63 selected.
+
+Probe wrapper: void w1868_mul(p521_scalar *r, const p521_scalar *a, const p521_scalar *b) { p521_scalar_mul(r, a, b); }
+Compile: clang-18 --target=s390x-linux-gnu <opt> -ffreestanding -g1 -S -I<root>/p521/src -I<root>/p521/include -I<root>/src -isystem <shim> -o <asm> probe2_scalar.c
+
+Branch counts in w1868_mul (attributed by .loc):
+  -O1: total 17; by line {'scalar_impl.h:134': 3, 'scalar_impl.h:141': 3, 'scalar_impl.h:132': 3, 'scalar_impl.h:300': 1, 'scalar_impl.h:302': 1, 'scalar_impl.h:312': 1, 'scalar_impl.h:314': 1, 'scalar_impl.h:76': 1, 'scalar_impl.h:63': 2, 'scalar_impl.h:96': 1}; by opcode {'cgijlh': 14, 'cgije': 1, 'jlh': 2}
+  -O2: total 28; by line {'scalar_impl.h:132': 3, 'scalar_impl.h:141': 12, 'scalar_impl.h:61': 12, 'scalar_impl.h:63': 1}; by opcode {'cgije': 3, 'je': 3, 'cgrjlh': 3, 'clgijl': 3, 'jlh': 6, 'cgijlh': 5, 'clgrjhe': 1, 'jnl': 3, 'jl': 1}
+  -O3: total 36; by line {'scalar_impl.h:132': 3, 'scalar_impl.h:141': 18, 'scalar_impl.h:61': 14, 'scalar_impl.h:63': 1}; by opcode {'cgije': 3, 'cijhe': 3, 'je': 5, 'cgrjlh': 3, 'clgijl': 6, 'jlh': 6, 'cgijlh': 5, 'clgrjhe': 1, 'jnl': 3, 'jl': 1}
+  -Os: total 17; by line {'scalar_impl.h:134': 3, 'scalar_impl.h:141': 3, 'scalar_impl.h:132': 3, 'scalar_impl.h:300': 1, 'scalar_impl.h:302': 1, 'scalar_impl.h:312': 1, 'scalar_impl.h:314': 1, 'scalar_impl.h:63': 2, 'scalar_impl.h:76': 1, 'scalar_impl.h:96': 1}; by opcode {'cgijlh': 15, 'jlh': 2}
+
+Branch list for w1868_mul at -O2:
+    scalar_impl.h:132 cgije %r13,
+    scalar_impl.h:141 je .LBB0_6
+    scalar_impl.h:141 cgrjlh %r5,
+    scalar_impl.h:141 clgijl %r5,
+    scalar_impl.h:141 jlh .LBB0_9
+    scalar_impl.h:132 cgije %r10,
+    scalar_impl.h:141 je .LBB0_16
+    scalar_impl.h:141 cgrjlh %r7,
+    scalar_impl.h:141 clgijl %r0,
+    scalar_impl.h:141 cgijlh %r9,
+    scalar_impl.h:132 cgije %r10,
+    scalar_impl.h:141 je .LBB0_26
+    scalar_impl.h:141 cgrjlh %r7,
+    scalar_impl.h:141 clgijl %r0,
+    scalar_impl.h:141 cgijlh %r9,
+    scalar_impl.h:61 clgrjhe %r0,
+    scalar_impl.h:61 jlh .LBB0_35
+    scalar_impl.h:61 jnl .LBB0_37
+    scalar_impl.h:61 jlh .LBB0_40
+    scalar_impl.h:61 jnl .LBB0_42
+    scalar_impl.h:61 jlh .LBB0_45
+    scalar_impl.h:61 jnl .LBB0_47
+    scalar_impl.h:61 cgijlh %r0,
+    scalar_impl.h:61 cgijlh %r1,
+    scalar_impl.h:61 cgijlh %r2,
+    scalar_impl.h:61 jlh .LBB0_56
+    scalar_impl.h:61 jl .LBB0_58
+    scalar_impl.h:63 jlh .LBB0_60
+
+Branch list for w1868_mul at -O3:
+    scalar_impl.h:132 cgije %r13,
+    scalar_impl.h:141 cijhe %r2,
+    scalar_impl.h:141 je .LBB0_7
+    scalar_impl.h:141 cgrjlh %r4,
+    scalar_impl.h:141 clgijl %r4,
+    scalar_impl.h:141 clgijl %r4,
+    scalar_impl.h:141 jlh .LBB0_9
+    scalar_impl.h:132 cgije %r10,
+    scalar_impl.h:141 cijhe %r2,
+    scalar_impl.h:141 je .LBB0_17
+    scalar_impl.h:141 cgrjlh %r7,
+    scalar_impl.h:141 clgijl %r3,
+    scalar_impl.h:141 clgijl %r3,
+    scalar_impl.h:141 cgijlh %r8,
+    scalar_impl.h:132 cgije %r10,
+    scalar_impl.h:141 cijhe %r2,
+    scalar_impl.h:141 je .LBB0_27
+    scalar_impl.h:141 cgrjlh %r7,
+    scalar_impl.h:141 clgijl %r3,
+    scalar_impl.h:141 clgijl %r3,
+    scalar_impl.h:141 cgijlh %r8,
+    scalar_impl.h:61 clgrjhe %r0,
+    scalar_impl.h:61 je .LBB0_33
+    scalar_impl.h:61 jlh .LBB0_34
+    scalar_impl.h:61 jnl .LBB0_36
+    scalar_impl.h:61 jlh .LBB0_39
+    scalar_impl.h:61 jnl .LBB0_41
+    scalar_impl.h:61 je .LBB0_42
+    scalar_impl.h:61 jlh .LBB0_43
+    scalar_impl.h:61 jnl .LBB0_45
+    scalar_impl.h:61 cgijlh %r0,
+    scalar_impl.h:61 cgijlh %r1,
+    scalar_impl.h:61 cgijlh %r2,
+    scalar_impl.h:61 jlh .LBB0_54
+    scalar_impl.h:61 jl .LBB0_56
+    scalar_impl.h:63 jlh .LBB0_58
+
+Controls for w1868_mul (same probe, conditional branches in the wrapper):
+  default s390x-linux-gnu: -O1 17, -O2 28, -O3 36, -Os 17
+  -DUSE_FORCE_WIDEMUL_INT128_STRUCT: -O1 15, -O2 16, -O3 22
+  -march=z196: -O1 15, -O2 15, -O3 21
+  -march=z10: -O1 17, -O2 20, -O3 29
+  -march=z15: -O1 17, -O2 28, -O3 36
+  x86-64 clang-18.1.3 -O2: 11; x86-64 gcc-13.3.0 -O2: 0
+  Control line detail: -march=z196 -O2 {'scalar_impl.h:132': 3, 'scalar_impl.h:141': 12}; -march=z196 -O3 {'scalar_impl.h:132': 3, 'scalar_impl.h:141': 18}; forced-struct -O2 {'scalar_impl.h:132': 3, 'scalar_impl.h:134': 1, 'scalar_impl.h:141': 12}; forced-struct -O3 {'scalar_impl.h:132': 3, 'scalar_impl.h:134': 1, 'scalar_impl.h:141': 18}
+
+Verbatim excerpt of w1868_mul at -O2 (first lines after the label):
+  w1868_mul:                              # @w1868_mul
+  .Lfunc_begin0:
+  	.file	0 "/home/marian/.hermes/cache/scratch/w1868" "probe2_scalar.c" md5 0xc7e74d589ccdc7f98cb037cc297d4f0a
+  	.loc	0 2 0                           # probe2_scalar.c:2:0
+  	.cfi_sections .debug_frame
+  	.cfi_startproc
+  # %bb.0:
+  	stmg	%r6, %r15, 48(%r15)
+  	.cfi_offset %r6, -112
+  	.cfi_offset %r7, -104
+  	.cfi_offset %r8, -96
+  	.cfi_offset %r9, -88
+  	.cfi_offset %r10, -80
+  	.cfi_offset %r11, -72
+  	.cfi_offset %r12, -64
+  	.cfi_offset %r13, -56
+  	.cfi_offset %r14, -48
+  	.cfi_offset %r15, -40
+  	aghi	%r15, -680
+  	.cfi_def_cfa_offset 840
+  	lgr	%r11, %r4
+  	stg	%r3, 664(%r15)                  # 8-byte Folded Spill
+  	stg	%r2, 608(%r15)                  # 8-byte Folded Spill
+  .Ltmp0:
+  	.file	1 "/home/marian/.hermes/cache/scratch" "w1846/libsecp521r1-5576d1da62415864b2046e0e208ad63f89d95258/p521/src/scalar_impl.h" md5 0xcf64f709d9c35a033b414f3e6ab33ef2
+  	.loc	1 295 5 prologue_end            # w1846/libsecp521r1-5576d1da62415864b2046e0e208ad63f89d95258/p521/src/scalar_impl.h:295:5
+  	la	%r2, 240(%r15)
+  	lghi	%r3, 0
+  	lghi	%r4, 144
+  	la	%r8, 240(%r15)
+  	lghi	%r9, 0
+  	brasl	%r14, memset@PLT
+  .Ltmp1:
+  	.loc	1 0 5 is_stmt 0                 # w1846/libsecp521r1-5576d1da62415864b2046e0e208ad63f89d95258/p521/src/scalar_impl.h:0:5
+  	vgbm	%v3, 0
+  	vleg	%v3, 0(%r11), 1
+  	vgbm	%v4, 0
+  	vleg	%v4, 8(%r11), 1
+  	vlgvg	%r2, %v3, 1
+  	vgbm	%v5, 0
+  	vleg	%v5, 16(%r11), 1
+  	stg	%r2, 656(%r15)                  # 8-byte Folded Spill
+  	vlgvg	%r2, %v4, 1
+  	vgbm	%v6, 0
+
+Emulation harness t_mul.c:
+  ten limb pairs (a,b): (0,0), (1,1), (n-1,n-1), (n-1,1), (HALF_N,HALF_N), (2^520,2^520), (n//3,n//5), (n-2,n-3), (2^261,2^261), ((2^520)|1, n//7)
+  noinline wrapper w1868_mul; _start passes the kernel stack to cstart, which builds a and b in locals,
+  executes an empty asm memory barrier, calls w1868_mul(&out.r,&a,&b), then writes 76 bytes (72-byte scalar +
+  4-byte zero flag) with svc 4.
+  Build: clang-18 --target=s390x-linux-gnu <opt> -ffreestanding -nostdlib -static --ld-path=<lld>/ld.lld-18
+         -I<root>/p521/src -I<root>/p521/include -I<root>/src -isystem <shim> -o t_mul<opt>.elf t_mul.c
+  Run:   qemu-s390x-static t_mul<opt>.elf <v>
+  Trace: qemu-s390x-static -singlestep -d exec -D trm_<opt>_<v>.txt t_mul<opt>.elf <v>
+  Checked: r == (a*b) mod n exactly on all ten pairs at -O1/-O2/-O3.
+
+Per-branch outcomes across the emulation runs (T taken, F not taken, ne not executed in that run):
+  -O1: 25 branch sites, 0 both-direction sites
+    0x10017ec jle target 0x10017e2 {'T': 10}
+    0x100186a cgijlh target 0x100181c {'T': 10}
+    0x1001892 cgijlh target 0x1001874 {'T': 10}
+    0x10018a4 cgijlh target 0x10017fc {'T': 10}
+    0x10018bc jle target 0x10018b2 {'T': 10}
+    0x10018d6 cgijlh target 0x10018c4 {'T': 10}
+    0x1001914 cgijlh target 0x10018f2 {'T': 10}
+    0x10019ac cgijlh target 0x100195e {'T': 10}
+    0x10019d4 cgijlh target 0x10019b6 {'T': 10}
+    0x10019e6 cgijlh target 0x100193e {'T': 10}
+    0x10019fe jle target 0x10019f4 {'T': 10}
+    0x1001a18 cgijlh target 0x1001a06 {'T': 10}
+    0x1001a56 cgijlh target 0x1001a34 {'T': 10}
+    0x1001aee cgijlh target 0x1001aa0 {'T': 10}
+    0x1001b16 cgijlh target 0x1001af8 {'T': 10}
+    0x1001b28 cgijlh target 0x1001a80 {'T': 10}
+    0x1001b4e cgije target 0x1001b92 {'F': 10}
+    0x1001b84 jlh target 0x1001b40 {'F': 10}
+    0x1001b98 jlh target 0x1001ba2 {'F': 10}
+    0x1001c38 cgijlh target 0x1001bd4 {'T': 10}
+    0x1001c50 jle target 0x1001c46 {'T': 10}
+    0x1001c6a jle target 0x1001c60 {'T': 10}
+    0x1001c84 jle target 0x1001c7a {'T': 10}
+    0x1001c9e jle target 0x1001c94 {'T': 10}
+    0x1001cb8 jle target 0x1001cae {'T': 10}
+  -O2: 28 branch sites, 8 both-direction sites
+    0x10019a4 cgije target 0x1001d22 {'F': 10}
+    0x1001c6c je target 0x1001cb2 {'F': 10}
+    0x1001ca4 cgrjlh target 0x1001c82 {'F': 10}
+    0x1001cbc clgijl target 0x1001994 {'F': 10}
+    0x1001d1a jlh target 0x1001cc8 {'T': 10}
+    0x1001e8e cgije target 0x10020c8 {'F': 10}
+    0x1002014 je target 0x100205a {'F': 10}
+    0x100204c cgrjlh target 0x100202a {'F': 10}
+    0x1002064 clgijl target 0x1001e7e {'F': 10}
+    0x10020be cgijlh target 0x1002070 {'T': 10}
+    0x10021e0 cgije target 0x100241a {'F': 10}
+    0x1002366 je target 0x10023ac {'F': 10}
+    0x100239e cgrjlh target 0x100237c {'F': 10}
+    0x10023b6 clgijl target 0x10021d0 {'F': 10}
+    0x1002410 cgijlh target 0x10023c2 {'F': 10}
+    0x100244a clgrjhe target 0x100245a {'F': 7, 'T': 3}
+    0x1002472 jlh target 0x100247c {'F': 10}
+    0x100247c jnl target 0x100248a {'F': 5, 'T': 5}
+    0x10024fc jlh target 0x1002506 {'F': 10}
+    0x1002518 jnl target 0x1002526 {'F': 6, 'T': 4}
+    0x100253e jlh target 0x1002548 {'F': 10}
+    0x100254e jnl target 0x100255c {'F': 5, 'T': 5}
+    0x1002610 cgijlh target 0x1002622 {'T': 6, 'F': 4}
+    0x1002640 cgijlh target 0x100264c {'T': 6, 'F': 4}
+    0x100265e cgijlh target 0x100266a {'T': 6, 'F': 4}
+    0x1002676 jlh target 0x1002680 {'F': 10}
+    0x10026b6 jl target 0x10026c0 {'T': 7, 'F': 3}
+    0x10026e4 jlh target 0x10026ee {'F': 10}
+  -O3: 36 branch sites, 8 both-direction sites
+    0x10019b6 cgije target 0x1001d4e {'F': 10}
+    0x1001c6a cijhe target 0x10019a6 {'F': 10}
+    0x1001c8c je target 0x1001cde {'F': 10}
+    0x1001cc4 cgrjlh target 0x1001ca2 {'F': 10}
+    0x1001cd4 clgijl target 0x10019a6 {'F': 10}
+    0x1001ce8 clgijl target 0x10019a6 {'F': 10}
+    0x1001d46 jlh target 0x1001cf4 {'T': 10}
+    0x1001f1e cgije target 0x1002178 {'F': 10}
+    0x1002096 cijhe target 0x1001f0e {'F': 10}
+    0x10020b8 je target 0x100210a {'F': 10}
+    0x10020f0 cgrjlh target 0x10020ce {'F': 10}
+    0x1002100 clgijl target 0x1001f0e {'F': 10}
+    0x1002114 clgijl target 0x1001f0e {'F': 10}
+    0x100216e cgijlh target 0x1002120 {'T': 10}
+    0x100229e cgije target 0x10024f8 {'F': 10}
+    0x1002416 cijhe target 0x100228e {'F': 10}
+    0x1002438 je target 0x100248a {'F': 10}
+    0x1002470 cgrjlh target 0x100244e {'F': 10}
+    0x1002480 clgijl target 0x100228e {'F': 10}
+    0x1002494 clgijl target 0x100228e {'F': 10}
+    0x10024ee cgijlh target 0x10024a0 {'F': 10}
+    0x1002528 clgrjhe target 0x100254e {'F': 7, 'T': 3}
+    0x1002546 je target 0x100256a {'T': 7, 'ne': 3}
+    0x1002566 jlh target 0x1002570 {'ne': 7, 'F': 3}
+    0x1002570 jnl target 0x100257e {'F': 5, 'T': 5}
+    0x10025f0 jlh target 0x10025fa {'F': 10}
+    0x100260c jnl target 0x1002630 {'F': 6, 'T': 4}
+    0x1002628 je target 0x100264c {'T': 6, 'ne': 4}
+    0x1002648 jlh target 0x1002652 {'ne': 6, 'F': 4}
+    0x1002658 jnl target 0x1002666 {'F': 5, 'T': 5}
+    0x100271a cgijlh target 0x100272c {'T': 6, 'F': 4}
+    0x100274a cgijlh target 0x1002756 {'T': 6, 'F': 4}
+    0x1002768 cgijlh target 0x1002774 {'T': 6, 'F': 4}
+    0x1002780 jlh target 0x100278a {'F': 10}
+    0x10027c0 jl target 0x10027ca {'T': 7, 'F': 3}
+    0x10027ee jlh target 0x10027f8 {'F': 10}
+
+Note: At -O1 the emulation binary has 25 branches (17 probe branches plus 8 extra loop branches from the split loops);
+at -O2 and -O3 the counts equal the probe (28 and 36). All 8 both-direction sites at -O2 and -O3 are in the p521_u64_subb
+reduction (opcodes clgrjhe, jnl, cgijlh, jl); the 15 product-loop branches at lines 132 and 141 (cgije, je, cgrjlh, clgijl)
+have fixed outcomes for the fixed loop bounds.
+Emulation ran qemu-user (TCG) on the compiled ELF, not s390x hardware.
